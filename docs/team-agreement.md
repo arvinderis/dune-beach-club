@@ -1,5 +1,3 @@
-For teams; a learner working alone can delete this file.
-
 # Team agreement
 
 How your team works together. Every member reads it at the start, and you read it again when something
@@ -42,14 +40,14 @@ first task: reserve a seat at an event.
 
 | Role | Member | Works in a pair with |
 | --- | --- | --- |
-| Releases and repository | TODO: name | TODO: name |
-| Content model and data | TODO: name | TODO: name |
-| The informational task | TODO: name | TODO: name |
-| The transactional task | TODO: name | TODO: name |
-| Design and accessibility | TODO: name | TODO: name |
-| Research and testing | TODO: name | TODO: name |
+| Releases and repository | Arvin | Alone |
+| Content model and data | Arvin | Alone |
+| The informational task | Wyl | Henri |
+| The transactional task | Arjen | Gust |
+| Design and accessibility | Gust | Arjen |
+| Research and testing | Henri | Wyl |
 
-- **How we share the roles:** TODO: "As the course's default for our team size", or how you do it differently, and why
+- **How we share the roles:** As the course's default for our team size.
 
 ## How we communicate
 
@@ -64,10 +62,10 @@ chat.
 
 </td></tr></table>
 
-- **Where we talk:** TODO: a chat, a call, in person
-- **How quickly we answer a teammate:** TODO:
-- **When and how long we meet:** TODO:
-- **Where we write down what we agreed:** TODO:
+- **Where we talk:** One group chat for all project communication (WhatsApp).
+- **How quickly we answer a teammate:** Within one day.
+- **When and how long we meet:** Once a week for 30 minutes.
+- **Where we write down what we agreed:** In the group chat.
 
 ## How we decide
 
@@ -81,10 +79,10 @@ team. If we cannot agree in one meeting, the role holder decides and writes a de
 
 </td></tr></table>
 
-- **What a role holder decides alone:** TODO:
-- **What needs the pair:** TODO:
-- **What needs the whole team:** TODO:
-- **How we settle a disagreement, and when we write a decision record:** TODO:
+- **What a role holder decides alone:** Decisions within their own role that do not affect others.
+- **What needs the pair:** Changes to their assigned user task.
+- **What needs the whole team:** Changes to the project brief, requirements or role distribution.
+- **How we settle a disagreement, and when we write a decision record:** We discuss disagreements as a team and vote if necessary. Important decisions are recorded in D5.
 
 ## When a pull request is done
 
@@ -105,11 +103,12 @@ The author of a pull request merges it when all of this is true:
 - Its AI note is filled in.
 - The starter's checks have finished. The author read what they say, and fixed what a red check found
   when that was possible.
-- A change to the content model has its migration. Only the content-model pair creates migrations.
+- A change to the content model has its migration. Only the content model and data role holder creates migrations.
+- Changes to the reservation system are tested to prevent double bookings.
 
 We ask a teammate for a review when the author is not sure of a change.
 
-TODO: keep this list or change it, add your own rules, then delete this line.
+
 
 ## The AI note
 
@@ -129,7 +128,7 @@ Every pull request has the section *AI note: what I asked AI, and what I checked
 heading. The note is one or two lines and has two parts: *What I asked AI* and *What I checked*. When
 no AI tool was used, the note says "No AI used".
 
-- **How we check what an AI tool wrote before we use it:** TODO:
+- **How we check what an AI tool wrote before we use it:** We read and understand the AI-generated code and test the changes before merging.
 
 ## When someone stops contributing
 
@@ -145,10 +144,10 @@ and update this agreement.
 
 </td></tr></table>
 
-- **What counts as stopping for us:** TODO: for example no answer for a number of days, or a task left open after its date
-- **What the pair does first:** TODO:
-- **What the whole team does next:** TODO: with a new task and a date
-- **How we record what happened:** We change this agreement when we share the roles or the work again.
+- **What counts as stopping for us:** Not responding for three days.
+- **What the pair does first:** Contact the team member directly and ask what happened.
+- **What the whole team does next:** Agree on a new deadline or redistribute the work if necessary.
+- **How we record what happened:** We update the team agreement when roles or responsibilities change.
 
 ## Agreed by
 
@@ -164,7 +163,9 @@ member. Update the agreement when a member leaves or joins, or when the roles ch
 
 | Member | Date |
 | --- | --- |
-| TODO: name | TODO: date |
-| TODO: name | TODO: date |
-| TODO: name | TODO: date |
-| TODO: name | TODO: date |
+| Arvin | 29 November 2026 |
+| Arjen | 29 November 2026 |
+| Gust | 29 November 2026 |
+| Henri | 29 November 2026 |
+| Wyl | 29 November 2026 |
+
