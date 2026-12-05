@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   // after it (src/content/campus-cycle.ts, SITE_TITLE).
   title: SITE_TITLE,
   description:
-    'Campus Cycle: bicycle maintenance workshops and a repair clinic at the college. A fictional example site for the course Building better websites.',
+    'DUNE Beach Club: discover and reserve sunbeds, Bali beds and private cabanas in Knokke-Heist. A fictional example site for the course Creating Value with Websites.',
 }
 
 export default function SiteLayout({ children }: { children: ReactNode }) {
@@ -32,7 +32,11 @@ export default function SiteLayout({ children }: { children: ReactNode }) {
         <Header />
         {/* tabIndex -1: the skip link can move the keyboard's focus here in every browser. It is not a
             stop for Tab, and it is not a control, so it shows no focus ring (not for a mouse click either). */}
-        <main id="main" tabIndex={-1} className="mx-auto w-full max-w-page flex-1 px-gutter focus:outline-none">
+        <main
+          id="main"
+          tabIndex={-1}
+          className="mx-auto w-full max-w-page flex-1 px-gutter focus:outline-none"
+        >
           {children}
         </main>
         <Footer />
