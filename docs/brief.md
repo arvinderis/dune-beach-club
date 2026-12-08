@@ -1,20 +1,10 @@
 # Project brief
+Project: DUNE Beach Club
 
-The short description of your site: who it is for and what it does. Its reader has never seen your
-site, so write what a stranger needs to understand it. Keep the brief
-to one page; the details belong in `docs/requirements.md`.
+Team: 3
 
-**How to fill in this file**
+Written by: Arvin, Arjen, Gust, Henri, Wyl
 
-- Write your own text in the lines and tables under each grey box.
-- Replace every TODO, and the hint after it, with your own text. A section that still holds a TODO
-  counts as not filled in.
-- Delete a line or a table row that you do not use.
-- The grey boxes are guidance. The course's checks do not read them, so you may keep them or delete
-  them. In the editor, a box is every line from the one that starts with `<table` to the line
-  `</td></tr></table>`: to delete a box, delete all of those lines.
-
-In a team, write under the title who wrote this document, by first name or GitHub username.
 
 ## What the site is for
 
@@ -30,10 +20,14 @@ made-up city library. It runs author talks, a reading group and story hours for 
 
 </td></tr></table>
 
-- **The promise:** TODO: [Your service] helps [who] to [do what], so that [what the organisation gets].
-- **Who runs it:** TODO:
-- **What it offers:** TODO:
-- **Real or made up:** TODO:
+- **The promise:** DUNE Beach Club helps visitors plan a relaxing and comfortable day on the Belgian
+coast, while allowing the beach club to organise its reservations efficiently.
+- **Who runs it:** DUNE Beach Club is independently managed by a beach club management team
+responsible for daily operations, reservations and guest services. 
+- **What it offers:** DUNE Beach Club offers daily rentals of sunbeds, Bali beds and private cabanas, with
+different prices, capacities and facilities.
+- **Real or made up:** DUNE Beach Club is a fictional club located on the Belgian coast, created
+specifically for this course project. 
 
 ## Its users
 
@@ -53,17 +47,18 @@ count them at two events.
 
 | Kind of user | What they come to do | What they have when it is done |
 | --- | --- | --- |
-| TODO: | TODO: | TODO: |
-| TODO: | TODO: | TODO: |
+| Individuals and couples | Reserve a lounge spot for a chosen date. | A confirmed reservation. |
+| Groups | Compare lounge spots by price, capacity and facilities. | A suitable lounge spot for their group. |
+| Beach club staff | View and manage reservations. | A clear overview of bookings. |
 
 | Comparable site (its address) | Date we looked | One thing we learned from it |
 | --- | --- | --- |
-| TODO: | TODO: | TODO: |
-| TODO: | TODO: | TODO: |
+| Pura Vida Knokke (https://www.puravidaknokke.be/) | 26/11/2026 | Including photos and prices in the booking form helps visitors choose the rental option that best suits their needs. |
+| Coconut Beach (https://www.coconutbeach.be/) | 26/11/2026 | Providing a map of the beach layout helps visitors understand where the different zones are located before making a reservation. |
 
 | What we do not know yet | How and when we will find out |
 | --- | --- |
-| TODO: | TODO: |
+| Which factors are most important when choosing a lounge spot. | Interview five potential visitors before designing the website. |
 
 ## The two tasks, ranked
 
@@ -88,16 +83,17 @@ tells the library how many people are coming.
 
 </td></tr></table>
 
-1. **Task 1 (the primary task):** TODO: the task, as an action
-   - **Type:** TODO: informational, transactional, application or platform
-   - **Outcome:** TODO: what the user has when it is done
-   - **When it fails:** TODO: what users lose
-2. **Task 2:** TODO: the task, as an action
-   - **Type:** TODO: informational, transactional, application or platform
-   - **Outcome:** TODO: what the user has when it is done
-   - **When it fails:** TODO: what users lose
+1. **Task 1 (the primary task):** Reserve a lounge spot for a chosen date.
+   - **Type:** Transactional.
+   - **Outcome:** The reservation is saved for an available lounge spot and the visitor receives a confirmation.
+   - **When it fails:** The visitor cannot secure a lounge spot and the beach club loses a potential booking.
 
-**Why task 1 must work first:** TODO: two or three sentences
+2. **Task 2:** Find a suitable lounge spot by comparing prices, capacities and facilities.
+   - **Type:** Informational.
+   - **Outcome:** The visitor knows which lounge spot best suits their needs.
+   - **When it fails:** The visitor cannot make an informed choice and may need to contact the beach club for more information.
+
+**Why task 1 must work first:** Reservations are essential to the daily operations of DUNE Beach Club. Without a functioning reservation process, visitors cannot secure a lounge spot and the beach club cannot reliably manage availability.
 
 ## Constraints
 
@@ -114,7 +110,7 @@ people, time and budget. If you have nothing to add, write "None".
 - Test data only: made-up names, e-mail addresses and bookings, never real personal data.
 - No payments.
 - Free plans only.
-- TODO: add any other constraint your project has, or write "None".
+- None.
 
 ## Not in this version
 
@@ -131,5 +127,6 @@ events are full more than a week before they take place.
 
 | Left out | Why | We look at it again when |
 | --- | --- | --- |
-| TODO: | TODO: | TODO: |
-| TODO: | TODO: | TODO: |
+| Customer accounts | Reservations can be made without an account. | Returning visitors need to manage their bookings. |
+| Online food and drink ordering | The focus is on lounge reservations. | The beach club wants to offer online ordering. |
+| Waiting list | There is no proven need for one yet. | Lounge spots are frequently fully booked. |
