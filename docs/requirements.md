@@ -1,19 +1,10 @@
 # Requirements
 
-What the site must do, written so that someone else can check it. Each requirement expresses a need of
-your users, and has a check that passes or fails on the live site. Add a row per requirement.
+Project: DUNE Beach Club
 
-**How to fill in this file**
+Team: 3
 
-- Write your own text in the lines and tables under each grey box.
-- Replace every TODO, and the hint after it, with your own text. A section that still holds a TODO
-  counts as not filled in.
-- Delete a line or a table row that you do not use.
-- The grey boxes are guidance. The course's checks do not read them, so you may keep them or delete
-  them. In the editor, a box is every line from the one that starts with `<table` to the line
-  `</td></tr></table>`: to delete a box, delete all of those lines.
-
-In a team, write under the title who wrote this document, by first name or GitHub username.
+Written by: Arvin, Arjen, Gust, Henri, Wyl
 
 <table width="100%"><tr></tr><tr><td>
 
@@ -44,5 +35,10 @@ is saved.
 
 | Id | Requirement | Serves | Check | Result |
 | --- | --- | --- | --- | --- |
-| R1 | TODO: who can do what, under which condition | TODO: the task or the need behind it | TODO: on the live site, what someone does, and what they must see | TODO: "passed" with the date you checked, or "not yet" with what is missing |
-| R2 | TODO: | TODO: | TODO: | TODO: |
+| R1 | A visitor can reserve an available lounge spot for a chosen date and receive confirmation. | Visitors need certainty that their lounge spot is reserved. **Evidence to collect:** Interview five potential visitors about their reservation needs. | On the booking page, reserve an available lounge spot using made-up details. A confirmation appears and the reservation is saved in the admin area. | Not yet: not built |
+| R2 | A visitor cannot reserve a lounge spot that is already booked for the chosen date. | The beach club needs to avoid double bookings. **Evidence to collect:** discuss this with the team. | On the booking page, reserve a lounge spot and try to book the same spot for the same date again. The second reservation is refused with a clear message and is not saved. | Not yet: not built |
+| R3 | A visitor can see which lounge spots are available for a chosen date. | Visitors want to avoid arriving at the beach club when all lounge spots are booked. **Evidence to collect:** ask visitors about their booking experiences. | On the booking page, select a date with available and reserved lounge spots. Verify that only available spots can be selected. | Not yet: not built |
+| R4 | A visitor can compare lounge spots by price, capacity and facilities. | Visitors need to find a lounge spot that suits their needs and budget. **Evidence to collect:** Ask five potential visitors what matters most to them. | Open the lounge overview and verify that each lounge option displays its price, capacity and facilities. | Not yet: not built |
+| R5 | A visitor can complete a reservation using only the keyboard. | Visitors need to make a reservation without relying on a mouse. **Evidence:** the same need as R1. | On the booking page, complete a reservation using only the keyboard. The current focus is always visible and the reservation is confirmed. | Not yet: not built |
+| R6 | Only authorised staff can view customer reservation details. | The beach club needs to protect reservation details. **Evidence to collect:** discuss with the team. | Open the admin area without logging in and verify that reservation details are not accessible. Log in as authorised staff and verify that reservation details are visible. | Not yet: not built |
+| R7 | The homepage loads within three seconds. | Visitors want to access information quickly. **Evidence to collect:** Ask potential visitors about loading times. | Open the live homepage in Chrome. Open Developer Tools, select the Network tab, disable the cache and reload the page. Verify that the Load time is no more than three seconds. | Not yet: not built |
