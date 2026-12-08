@@ -45,10 +45,12 @@ export default async function ClinicsPage() {
       />
       {clinics.length === 0 ? (
         <Notice tone="warning" label="Not open yet" className="max-w-3xl">
-          <p className="font-heading text-xl font-extrabold">The repair clinic opens soon</p>
+          <p className="font-heading text-xl font-extrabold">
+            Beach reservations are not yet available
+          </p>
           <p>
-            When it opens, you can book a time slot on this page and bring your bicycle for a check
-            or a repair.
+            Once reservations open, you can book a sunbed, Bali bed or private cabana for your day
+            at the beach.
           </p>
         </Notice>
       ) : (
