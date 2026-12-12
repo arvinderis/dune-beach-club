@@ -8,6 +8,7 @@ import * as migration_20261205_135741_remove_example from './20261205_135741_rem
 import * as migration_20261208_155915_beach_spot_capacity from './20261208_155915_beach_spot_capacity';
 import * as migration_20261208_164807_facilities from './20261208_164807_facilities';
 import * as migration_20261212_202520_beach_spot_facilities from './20261212_202520_beach_spot_facilities';
+import * as migration_20261212_214824_group_size from './20261212_214824_group_size';
 
 export const migrations = [
   {
@@ -58,6 +59,11 @@ export const migrations = [
   {
     up: migration_20261212_202520_beach_spot_facilities.up,
     down: migration_20261212_202520_beach_spot_facilities.down,
-    name: '20261212_202520_beach_spot_facilities'
+    name: '20261212_202520_beach_spot_facilities',
+  },
+  {
+    up: migration_20261212_214824_group_size.up,
+    down: migration_20261212_214824_group_size.down,
+    name: '20261212_214824_group_size'
   },
 ];
