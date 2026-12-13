@@ -1,6 +1,7 @@
 For teams; a learner working alone can delete this file.
 
 # Content and structure
+**Written by:** Arvin, Arjen, Gust, Henri, Wyl
 
 What content your site holds and how it is organised. It is read by everyone who adds a page or a
 field, so the site keeps one structure.
@@ -42,8 +43,16 @@ list and each event's page. Status: checked.
 
 | Content | User question | Source | Kept up to date by (a role) | Pages | Status |
 | --- | --- | --- | --- | --- | --- |
-| TODO: | TODO: | TODO: | TODO: | TODO: | TODO: to write, written or checked |
-| TODO: | TODO: | TODO: | TODO: | TODO: | TODO: |
+| Beach spot types and descriptions | What can I reserve? | Beach spot records | Informational task | Beach spots, detail pages | Checked |
+| Capacity | How many people can fit? | Beach spot records | Content model and data | Detail pages | Checked |
+| Facilities | What is included? | Facility records | Informational task | Detail pages, facility pages | Written |
+| Prices per day | How much does it cost? | Proposed beach club price list | Informational task | Detail pages | To write |
+| Dates and opening hours | When can I visit? | Beach spot and time slot records | Content model and data | Beach spots, detail pages | Checked |
+| Availability | Is my preferred beach spot available? | Time slots and bookings | Transactional task | Detail pages | Checked |
+| Reservation details | What information must I provide? | Booking form | Transactional task | Detail pages | Checked |
+| Booking confirmation | Was my reservation successful? | Booking confirmation page | Transactional task | Confirmation page | Checked |
+| Location and contact details | Where is the beach club? | Site facts | Informational task | Home, Contact, detail pages | Checked |
+| Privacy information | What happens to my personal details? | Booking fields and privacy policy | Content model and data | Privacy | Written |
 
 ## Content model
 
@@ -69,18 +78,19 @@ event's page lists its speakers, and each speaker's page lists their events.
 
 | Collection | Its fields |
 | --- | --- |
-| TODO: | TODO: |
-| TODO: | TODO: |
-| TODO: | TODO: |
-| TODO: | TODO: |
+| Beach spots | Name, slug, day, start time, end time, summary, capacity, facilities, time slots (reverse relationship) |
+| Time slots | Beach spot, start date and time, places, label (calculated), bookings (reverse relationship) |
+| Bookings | Time slot, name, email, note, group size, member (optional), request ID |
+| Facilities | Name, slug, description, beach spots (reverse relationship) |
 
 | Relation between | One-to-many or many-to-many |
 | --- | --- |
-| TODO: two collections | TODO: |
-| TODO: two collections | TODO: |
+| Beach spots and time slots | One-to-many |
+| Time slots and bookings | One-to-many |
+| Beach spots and facilities | Many-to-many |
 
-- **Our many-to-many:** TODO: the two collections, and the page that shows it from each side
-- **Our drawing:** TODO: the line that shows the picture
+- **Our many-to-many:** A beach spot can offer several facilities, and a facility can belong to several beach spots. Each beach spot detail page (`/beach-spots/<slug>`) links to its facilities. Each facility detail page (`/facilities/<slug>`) lists and links to the beach spots that offer it.
+- **Our drawing:** ![Our content model](content-model.jpg)
 
 ## Sitemap
 
@@ -98,15 +108,18 @@ event's page (`/events/<slug>`), which shows the seats left and the reservation 
 
 | Page | Address | Its job | Leads to |
 | --- | --- | --- | --- |
-| TODO: | TODO: | TODO: | TODO: |
-| TODO: | TODO: | TODO: | TODO: |
+| Home | `/` | Introduces DUNE Beach Club | Beach spots, About, Contact |
+| Beach spots | `/beach-spots` | Shows the available types of beach spots | Beach spot detail |
+| Beach spot detail | `/beach-spots/<slug>` | Shows capacity, facilities, availability and the reservation form | Facility detail, confirmation |
+| Facility detail | `/facilities/<slug>` | Describes a facility and shows the beach spots that offer it | Beach spot detail |
+| About | `/about` | Introduces the beach club and its facilities | Contact |
+| Contact | `/contact` | Provides location and contact information | Home |
 
 | Page that does not count | Address |
 | --- | --- |
-| The confirmation page | TODO: |
-| The privacy page | TODO: |
-| The not-found page | TODO: what a user sees at an address that does not exist |
-
+| The confirmation page | `/beach-spots/<slug>/booked` |
+| The privacy page | `/privacy` |
+| The not-found page | Any address that does not exist |
 ## Navigation labels
 
 <table width="100%"><tr></tr><tr><td>
@@ -119,9 +132,8 @@ users use, and give your reason where a choice was not obvious.
 
 </td></tr></table>
 
-- **The words in our main menu:** TODO: in the order they appear
-- **Why users will understand these words:** TODO:
-
+- **The words in our main menu:** Home, Beach spots, About, Contact.
+- **Why users will understand these words:** We chose short, familiar and descriptive labels. "Beach spots" refers directly to the sunbeds, Bali beds and private cabanas that visitors can explore and reserve. "Home", "About" and "Contact" are familiar navigation labels that help visitors find general information and contact details.
 ## Each user task, step by step
 
 <table width="100%"><tr></tr><tr><td>
@@ -140,14 +152,21 @@ steps on the live site without asking you.
 
 </td></tr></table>
 
-**Task 1:** TODO: the name of your primary task
+**Task 1:** Reserve a beach spot for a selected date (primary, transactional).
 
-1. TODO: the page, what the user does, and what they see next
-2. TODO: the next step
-3. TODO: the last step, which is the outcome of the task
+1. On the home page, the user selects "Beach spots" in the main menu.
+2. On the Beach spots page, the user opens a preferred beach spot, for example "Sunbed".
+3. On the beach spot detail page, the user scrolls to "Book a time slot" and selects an available date and time under "Choose a time".
+4. The user enters fictional details in "Your name" and "Your e-mail address". The fields "How many people" and "Note" are optional.
+5. The user clicks **Book this slot**.
+6. The confirmation page informs the user that the reservation was successful.
 
-**Task 2:** TODO: the name of your second task
+**Task 2:** Compare beach spots and find a suitable option (secondary, informational).
 
-1. TODO: the page, what the user does, and what they see next
-2. TODO: the next step
-3. TODO: the last step, which is the outcome of the task
+1. On the home page, the user selects "Beach spots" in the main menu.
+2. On the Beach spots page, the user opens a beach spot, for example "Sunbed".
+3. On the detail page, the user checks the capacity under "At a glance" and the included facilities under "Facilities".
+4. The user selects "Beach spots" again and opens another option, such as "Bali bed" or "Private cabana", to compare capacity and facilities.
+5. The user identifies a beach spot that suits their needs.
+
+Current limitation: daily prices have not yet been added. Comparing prices is planned before the final hand-in.
