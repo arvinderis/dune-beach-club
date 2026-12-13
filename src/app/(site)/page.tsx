@@ -47,16 +47,16 @@ export default async function HomePage() {
         image={imageFrom(picture)}
         actions={
           <ButtonLink href={clinic ? `/beach-spots/${clinic.slug}` : '/beach-spots'} size="lg">
-            Repair clinic
+            Beach spots
           </ButtonLink>
         }
       />
 
       <section aria-labelledby="clinic" className="grid gap-block">
         <div className="framed grid content-start gap-4 p-6 offset-coral sm:p-8">
-          <Badge tone="coral">Let us fix it</Badge>
+          <Badge tone="coral">Relax by the sea</Badge>
           <h2 id="clinic" className="text-2xl">
-            Repair clinic
+            Beach spots
           </h2>
           {clinic ? (
             <>

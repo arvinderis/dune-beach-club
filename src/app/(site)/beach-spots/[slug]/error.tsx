@@ -24,7 +24,7 @@ export default function ClinicError({ retry }: ErrorPageProps) {
     <div className="pb-6">
       <PageTitle
         title="This page could not be shown"
-        intro="Something went wrong while showing this page. Try again, or go back to all repair clinics."
+        intro="Something went wrong while showing this page. Try again, or go back to all beach spots."
         tone="yellow"
       />
       <div className="flex flex-wrap gap-3">
@@ -32,7 +32,7 @@ export default function ClinicError({ retry }: ErrorPageProps) {
           Try again
         </Button>
         <ButtonLink href="/beach-spots" variant="secondary">
-          All repair clinics
+          All beach spots
         </ButtonLink>
       </div>
     </div>

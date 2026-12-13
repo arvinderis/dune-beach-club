@@ -17,7 +17,7 @@ import { cn } from '@/lib/utils'
 
 const LINKS = [
   { href: '/', label: 'Home' },
-  { href: '/clinics', label: 'Repair clinic' },
+  { href: '/beach-spots', label: 'Beach spots' },
   { href: '/about', label: 'About' },
   { href: '/contact', label: 'Contact' },
 ]
@@ -26,7 +26,7 @@ const ACCOUNT_LINK = { href: '/account', label: 'My bookings' }
 const LOGIN_LINK = { href: '/account/login', label: 'Log in' }
 
 // "page": this exact page is open. "true": a page inside this part of the site is open, for example
-// one clinic's page under Repair clinic.
+// one clinic's page under Beach spots.
 function currentFor(href: string, pathname: string): 'page' | 'true' | undefined {
   if (pathname === href) return 'page'
   if (href === '/') return undefined
@@ -34,7 +34,13 @@ function currentFor(href: string, pathname: string): 'page' | 'true' | undefined
   return undefined
 }
 
-export function MainNav({ account = false, loggedIn = false }: { account?: boolean; loggedIn?: boolean }) {
+export function MainNav({
+  account = false,
+  loggedIn = false,
+}: {
+  account?: boolean
+  loggedIn?: boolean
+}) {
   const pathname = usePathname() ?? ''
   const links = account ? [...LINKS, loggedIn ? ACCOUNT_LINK : LOGIN_LINK] : LINKS
   return (

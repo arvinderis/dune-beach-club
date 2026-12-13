@@ -89,7 +89,7 @@ export const PAGES = [
     title: 'DUNE Beach Club',
     slug: 'home',
     // No word about the clinic's times here: it is not in the seed, and until you add it the home page
-    // says "The repair clinic opens soon".
+    // says "Beach reservations are not yet available".
     intro:
       'DUNE Beach Club offers a relaxing beach experience in Knokke-Heist. Discover our sunbeds, Bali beds and private cabanas, and reserve your preferred spot for a day by the sea.',
     // No body: everything else on the home page comes from its own record: the clinic, and the pricing

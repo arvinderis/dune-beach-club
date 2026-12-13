@@ -80,15 +80,15 @@ export default async function BookedPage({ params, searchParams }: Props) {
             We can&apos;t show this booking confirmation.
           </p>
           <p>
-            The link may be incomplete or out of date. The clinic&apos;s page shows its times and
-            how many places each one has left.
+            The link may be incomplete or out of date. The beach spot&apos;s page shows its times
+            and how many places each one has left.
           </p>
           <ButtonLink
             href={`/beach-spots/${clinic.slug}`}
             variant="secondary"
             className="mt-2 w-fit"
           >
-            Back to the clinic
+            Back to the beach spot
           </ButtonLink>
         </Notice>
       </div>
@@ -129,7 +129,7 @@ export default async function BookedPage({ params, searchParams }: Props) {
             Your booking
           </h2>
           <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-2">
-            <dt className="text-ink-soft">Clinic</dt>
+            <dt className="text-ink-soft">Beach spot</dt>
             <dd className="min-w-0 font-semibold [overflow-wrap:anywhere]">{clinic.name}</dd>
             <dt className="text-ink-soft">Time</dt>
             <dd className="font-semibold">{formatSlotTime(slot.startsAt)}</dd>
@@ -143,7 +143,7 @@ export default async function BookedPage({ params, searchParams }: Props) {
         </section>
         <div className="flex flex-wrap gap-3">
           <ButtonLink href={`/beach-spots/${clinic.slug}`} variant="secondary">
-            Back to the clinic
+            Back to the beach spot
           </ButtonLink>
           <ButtonLink href="/" variant="quiet">
             Home
