@@ -1,4 +1,4 @@
-// The repair clinic's list page, where the menu's "Repair clinic" link goes. It lists every clinic
+// The repair clinic's list page, where the menu's "Beach spots" link goes. It lists every clinic
 // with a link to its own page. Until an editor adds a clinic in /admin, it says so honestly and
 // explains what the clinic will be, instead of showing an empty page.
 import type { Metadata } from 'next'
@@ -17,9 +17,9 @@ export const dynamic = 'force-dynamic'
 const CLINIC_IMAGE = 'clinic-tools'
 
 export const metadata: Metadata = {
-  title: 'Repair clinic',
+  title: 'Beach spots',
   description:
-    'Book a time slot at the DUNE Beach Club repair clinic and bring your bicycle for a check or a repair.',
+    'Discover and reserve sunbeds, Bali beds and private cabanas at DUNE Beach Club in Knokke-Heist.',
 }
 
 export default async function ClinicsPage() {
@@ -39,8 +39,8 @@ export default async function ClinicsPage() {
   return (
     <div className="pb-6">
       <PageTitle
-        title="Repair clinic"
-        intro="Bring your bicycle to the clinic for a check or a repair. Book a time slot first, so we are ready for you."
+        title="Beach spots"
+        intro="Explore our beach spots and reserve your preferred spot for a relaxing day by the sea."
         image={imageFrom(picture)}
       />
       {clinics.length === 0 ? (
