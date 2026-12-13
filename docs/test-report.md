@@ -1,5 +1,7 @@
 # Test report
 
+**Written by:** Arvin, Arjen, Gust, Henri, Wyl
+
 What you learned by watching people use your site. It is read by whoever decides whether the site can
 go live, and later by whoever improves it.
 
@@ -35,13 +37,13 @@ library. Date of the test: 6 May 2026.
 
 </td></tr></table>
 
-- **Task:** TODO: the exact words you read to the person
-- **Who took part:** TODO: no name; say what they had seen of the site before
-- **Success:** TODO: what counts as success for the task
-- **Version of the site:** TODO:
-- **Device and browser:** TODO:
-- **Place:** TODO:
-- **Date of the test:** TODO: day, month and year
+- **Task:** "Book a sunbed for yourself."
+- **Who took part:** A friend outside the team who had never seen the website before.
+- **Success:** The participant successfully reserves a sunbed without assistance and reaches the booking confirmation page.
+- **Version of the site:** The live DUNE Beach Club website (https://dune-beach-club.vercel.app).
+- **Device and browser:** iPhone, likely Safari.
+- **Place:** At home.
+- **Date of the test:** 13 December 2026.
 
 ## What we saw
 
@@ -59,8 +61,7 @@ would ask; we watched one person.
 
 | # | Behaviour (what you saw) | Interpretation (what you think it means) | Uncertainty (what you are not sure of) |
 | --- | --- | --- | --- |
-| 1 | TODO: | TODO: | TODO: |
-
+| 1 | During the test, the booking form displayed "1 place left". | The word "place" could be unclear because it does not specify whether availability refers to people or beach spots. | It is unclear whether other visitors would interpret the wording differently. The participant's exact reaction was not recorded. |
 ## What we changed, and the retest
 
 <table width="100%"><tr></tr><tr><td>
@@ -79,10 +80,12 @@ and a child without asking.
 
 </td></tr></table>
 
-- **Finding:** TODO: the number of the finding in the table above
-- **Fixed or not fixed:** TODO: with the reason
-- **What we changed:** TODO:
-- **Pull request:** TODO: its number after a #
+- **Finding:** 1 – Unclear availability wording.
+- **Fixed or not fixed:** Fixed, because visitors need to understand what is available before making a reservation.
+- **What we changed:** We replaced "1 place left" with "1 beach spot available" and "Full" with "Fully booked" to make the availability status clearer.
+- **Pull request:** #11
+
+**Retest:** Not run yet. The same task will be tested again before the final team hand-in.
 
 ## The release check
 
@@ -99,9 +102,9 @@ see, and we fixed it. Decision: release, with one follow-up: a test with a scree
 
 </td></tr></table>
 
-- **Device and browser:** TODO:
-- **What we found with the keyboard only, and at phone width:** TODO:
-- **Our decision:** TODO: release, release with a named follow-up, or hold
+- **Device and browser:** Not run yet.
+- **What we found with the keyboard only, and at phone width:** Not run yet.
+- **Our decision:** Not run yet.
 
 ## Not tested yet
 
@@ -116,4 +119,5 @@ because of it. One or two rows are enough.
 
 | Not tested | What could go wrong because of it |
 | --- | --- |
-| TODO: | TODO: |
+| Completing both user tasks using only a keyboard or a screen reader. | Users with accessibility needs may encounter difficulties navigating the website or completing a reservation. |
+| Booking under slow or interrupted network conditions. | Users may be unsure whether their reservation has been successfully saved. |
