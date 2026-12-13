@@ -10,6 +10,8 @@ import Link from 'next/link'
 import { SITE_NAME } from '@/content/campus-cycle'
 
 const LINKS = [
+  { href: '/experience', label: 'Experience' },
+  { href: '/prices', label: 'Rates' },
   { href: '/about', label: 'About' },
   { href: '/contact', label: 'Contact' },
   { href: '/privacy', label: 'Privacy' },
