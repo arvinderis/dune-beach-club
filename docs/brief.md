@@ -58,7 +58,7 @@ count them at two events.
 
 | What we do not know yet | How and when we will find out |
 | --- | --- |
-| Which factors are most important when choosing a lounge spot. | Interview five potential visitors before designing the website. |
+| Which factors are most important when choosing a lounge spot. | Ask potential visitors about their preferences and test the informational task before the final team hand-in. |
 
 ## The two tasks, ranked
 
