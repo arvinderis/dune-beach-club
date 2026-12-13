@@ -21,9 +21,9 @@ const LINKS = [
   { href: '/beach-spots', label: 'Beach spots' },
   { href: '/prices', label: 'Rates' },
   { href: '/about', label: 'About' },
+  { href: '/faq', label: 'FAQ' },
   { href: '/contact', label: 'Contact' },
 ]
-
 const ACCOUNT_LINK = { href: '/account', label: 'My bookings' }
 const LOGIN_LINK = { href: '/account/login', label: 'Log in' }
 

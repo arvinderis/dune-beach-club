@@ -1,0 +1,198 @@
+.page {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 72px 24px 80px;
+  color: #173f43;
+}
+
+.intro {
+  max-width: 720px;
+  margin: 0 auto 56px;
+  text-align: center;
+}
+
+.eyebrow {
+  margin: 0 0 18px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #526565;
+}
+
+.intro h1 {
+  margin: 0 0 20px;
+  font-size: clamp(2.2rem, 5vw, 3.8rem);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+}
+
+.subtitle {
+  font-size: 1.1rem;
+  line-height: 1.7;
+  color: #526565;
+}
+
+.accordion {
+  max-width: 780px;
+  margin: 0 auto;
+  border-top: 1px solid #d8cbb9;
+}
+
+.item {
+  margin: 0;
+  border-bottom: 1px solid #d8cbb9;
+}
+
+.question {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 26px 12px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  line-height: 1.5;
+  cursor: pointer;
+  list-style: none;
+  transition: background-color 180ms ease;
+}
+
+.question::-webkit-details-marker {
+  display: none;
+}
+
+.question::marker {
+  content: '';
+}
+
+.question:hover {
+  background-color: #e8f2f0;
+}
+
+.question:focus-visible {
+  outline: 2px solid #236b6b;
+  outline-offset: -2px;
+}
+
+.icon {
+  position: relative;
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+}
+
+.icon::before,
+.icon::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 16px;
+  height: 1.5px;
+  background-color: #173f43;
+  transform: translate(-50%, -50%);
+}
+
+.icon::after {
+  transform: translate(-50%, -50%) rotate(90deg);
+  transition: transform 180ms ease;
+}
+
+.item[open] .icon::after {
+  transform: translate(-50%, -50%) rotate(0deg);
+}
+
+.answer {
+  max-width: 680px;
+  margin: 0;
+  padding: 0 40px 28px 12px;
+  color: #526565;
+  font-size: 1rem;
+  line-height: 1.8;
+}
+
+.closing {
+  margin: 64px auto 0;
+  padding: 48px 24px;
+  background-color: #e8f2f0;
+  border-radius: 4px;
+  text-align: center;
+}
+
+.closing h2 {
+  margin: 0 0 16px;
+  font-size: clamp(1.6rem, 3vw, 2.4rem);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.closing p {
+  line-height: 1.7;
+}
+
+.button {
+  display: inline-block;
+  margin-top: 16px;
+  padding: 15px 28px;
+  background-color: #173f43;
+  color: #ffffff;
+  border-radius: 3px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 180ms ease;
+}
+
+.button:hover {
+  background-color: #236b6b;
+  color: #ffffff;
+}
+
+.contact {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  margin: 22px auto 0;
+  color: #236b6b;
+  text-underline-offset: 4px;
+}
+
+.button:focus-visible,
+.contact:focus-visible {
+  outline: 2px solid #236b6b;
+  outline-offset: 4px;
+}
+
+@media (max-width: 600px) {
+  .page {
+    padding: 40px 16px 48px;
+  }
+
+  .intro {
+    margin-bottom: 32px;
+  }
+
+  .question {
+    padding: 22px 8px;
+    font-size: 1rem;
+    gap: 16px;
+  }
+
+  .answer {
+    padding: 0 8px 24px;
+  }
+
+  .closing {
+    margin-top: 40px;
+    padding: 32px 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .question,
+  .icon::after,
+  .button {
+    transition: none;
+  }
+}

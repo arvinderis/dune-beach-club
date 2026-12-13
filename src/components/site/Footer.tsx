@@ -13,6 +13,7 @@ const LINKS = [
   { href: '/experience', label: 'Experience' },
   { href: '/prices', label: 'Rates' },
   { href: '/about', label: 'About' },
+  { href: '/faq', label: 'FAQ' },
   { href: '/contact', label: 'Contact' },
   { href: '/privacy', label: 'Privacy' },
 ]
