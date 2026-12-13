@@ -23,7 +23,9 @@ type When = { day: string; startTime: string; endTime?: string | null; latestEnd
 export function formatWhen({ day, startTime, endTime, latestEnd }: When): string {
   if (endTime) return `${day} ${startTime}–${endTime}`
   // KEEP_TOGETHER: "ends by 15:00" never breaks over two lines in a narrow card.
-  return latestEnd ? `${day} from ${startTime}, ends${KEEP_TOGETHER}by${KEEP_TOGETHER}${latestEnd}` : `${day} from ${startTime}`
+  return latestEnd
+    ? `${day} from ${startTime}, ends${KEEP_TOGETHER}by${KEEP_TOGETHER}${latestEnd}`
+    : `${day} from ${startTime}`
 }
 
 /**
@@ -34,15 +36,25 @@ export function formatWhen({ day, startTime, endTime, latestEnd }: When): string
  */
 export function formatSlotTime(startsAt: string | Date): string {
   const date = new Date(startsAt)
-  const day = new Intl.DateTimeFormat('en-GB', { timeZone: SITE_TIME_ZONE, weekday: 'long', day: 'numeric', month: 'long' }).format(date)
-  const time = new Intl.DateTimeFormat('en-GB', { timeZone: SITE_TIME_ZONE, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(date)
+  const day = new Intl.DateTimeFormat('en-GB', {
+    timeZone: SITE_TIME_ZONE,
+    weekday: 'long',
+    day: 'numeric',
+    month: 'long',
+  }).format(date)
+  const time = new Intl.DateTimeFormat('en-GB', {
+    timeZone: SITE_TIME_ZONE,
+    hour: '2-digit',
+    minute: '2-digit',
+    hourCycle: 'h23',
+  }).format(date)
   return `${day}, ${time}`
 }
 
-/** How many places a time slot still has, in words: "2 places left", "1 place left" or "Full". */
+/** How many beach spots are still available in a time slot. */
 export function placesLabel(placesLeft: number): string {
-  if (placesLeft <= 0) return 'Full'
-  return placesLeft === 1 ? '1 place left' : `${placesLeft} places left`
+  if (placesLeft <= 0) return 'Fully booked'
+  return placesLeft === 1 ? '1 beach spot available' : `${placesLeft} beach spots available`
 }
 
 /**
