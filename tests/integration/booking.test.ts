@@ -328,17 +328,15 @@ describe('example task 2: book a clinic slot', () => {
     it('if the database still refuses the e-mail address, the e-mail field is marked (not "a problem on our side")', async () => {
       const target = await slot(inDays(6))
       const original = p.create.bind(p)
-      const create = vi
-        .spyOn(p, 'create')
-        .mockImplementation(((args: { collection: string }) =>
-          args.collection === 'bookings'
-            ? Promise.reject(
-                new ValidationError({
-                  collection: 'bookings',
-                  errors: [{ path: 'email', message: 'Please enter a valid email address.' }],
-                }),
-              )
-            : original(args as never)) as never)
+      const create = vi.spyOn(p, 'create').mockImplementation(((args: { collection: string }) =>
+        args.collection === 'bookings'
+          ? Promise.reject(
+              new ValidationError({
+                collection: 'bookings',
+                errors: [{ path: 'email', message: 'Please enter a valid email address.' }],
+              }),
+            )
+          : original(args as never)) as never)
       try {
         expect(await book({ timeSlot: String(target.id) })).toMatchObject({
           ok: false,
@@ -585,9 +583,9 @@ describe('example task 2: book a clinic slot', () => {
       expect(html).toContain('Saturday 15:00–17:00')
       expect(html).toContain('Test instance: bring your bicycle.')
       expect(html).toContain('Saturday 9 October, 15:00')
-      expect(html).toMatch(/Saturday 9 October, 15:00.*2 places left/s)
-      expect(html).toMatch(/Saturday 9 October, 15:30.*1 place left/s)
-      expect(html).toMatch(/Saturday 9 October, 16:00.*Full/s)
+      expect(html).toMatch(/Saturday 9 October, 15:00.*2 beach spots available/s)
+      expect(html).toMatch(/Saturday 9 October, 15:30.*1 beach spot available/s)
+      expect(html).toMatch(/Saturday 9 October, 16:00.*Fully booked/s)
       // The past slot is not offered.
       expect(html.match(/name="timeSlot"/g)).toHaveLength(3)
       // A full slot stays visible but cannot be chosen.
