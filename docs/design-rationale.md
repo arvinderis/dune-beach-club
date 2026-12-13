@@ -2,6 +2,8 @@ For teams; a learner working alone can delete this file.
 
 # Design rationale
 
+**Written by:** Arvin, Arjen, Gust, Henri, Wyl
+
 Why your site looks and behaves the way it does. It is read by whoever changes the design later, so
 they know what each choice protects.
 
