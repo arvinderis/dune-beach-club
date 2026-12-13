@@ -7,7 +7,7 @@
 // links are in MainNav.tsx.
 import { headers } from 'next/headers'
 import Link from 'next/link'
-import { Bike } from 'lucide-react'
+
 import { getPayload } from 'payload'
 import { signOut } from '@/app/(site)/account/actions'
 import { Button } from '@/components/ui/button'
@@ -49,12 +49,29 @@ export async function Header() {
         <div className="mx-auto flex max-w-page flex-wrap items-center justify-between gap-x-8 gap-y-3 px-gutter py-4">
           <Link
             href="/"
-            className="flex min-h-11 items-center gap-3 font-heading text-xl font-black text-ink no-underline"
+            aria-label={`${SITE_NAME} – Home`}
+            className="flex min-h-11 items-center gap-3 text-ink no-underline"
           >
-            <span className="framed grid size-10 place-items-center rounded-control bg-yellow-tint [--offset-size:3px]">
-              <Bike aria-hidden="true" className="size-6" strokeWidth={2.25} />
+            <svg
+              viewBox="0 0 64 64"
+              className="size-12 shrink-0"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              aria-hidden="true"
+            >
+              <path d="M22 25 A10 10 0 0 1 42 25" />
+              <path d="M8 36 Q20 20 34 32 T56 32" />
+              <path d="M8 44 Q20 28 34 40 T56 40" />
+            </svg>
+
+            <span className="flex flex-col items-center">
+              <span className="font-serif text-3xl font-normal leading-none tracking-[0.18em]">
+                DUNE
+              </span>
+              <span className="mt-1 text-[10px] font-medium tracking-[0.3em]">BEACH CLUB</span>
             </span>
-            {SITE_NAME}
           </Link>
           {/* A sixth menu link only while the optional members' area is on: "My bookings" for a member
               who is logged in, "Log in" for everyone else. */}
@@ -63,7 +80,9 @@ export async function Header() {
             // Who is logged in, with the way out next to it, on every page of the site.
             <form action={signOut} className="flex min-h-11 flex-wrap items-center gap-3">
               <span className="font-semibold">{member.name || member.email}</span>
-              <Button type="submit" variant="secondary">Log out</Button>
+              <Button type="submit" variant="secondary">
+                Log out
+              </Button>
             </form>
           )}
         </div>
