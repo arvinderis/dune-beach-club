@@ -34,8 +34,12 @@ on the event's page, under the seats left, so that the user sees both at once.
 
 </td></tr></table>
 
-- **Our sketches:** TODO: the lines that show your pictures, or links to them
-- **What we changed between them:** TODO:
+- **Our sketches:**
+
+  ![DUNE Beach Club laptop and phone sketches](design-sketches.jpg)
+
+- **What we changed between them:** On laptop, beach spots are displayed side by side. On mobile, they are stacked vertically and the navigation is collapsed into a menu. The reservation layout is adapted to the smaller screen.
+
 
 ## Palette and type
 
@@ -53,15 +57,45 @@ Contrast Checker. We chose a warm background because the library's own posters u
 
 | Colour (its name and value) | What it is used for |
 | --- | --- |
-| TODO: | TODO: |
-| TODO: | TODO: |
+| Deep teal `#173f43` | Headings, body text, buttons and brand accents |
+| Muted teal `#526565` | Secondary text |
+| Warm white `#fffcf7` | Cards and content surfaces |
+| Soft beige `#d8cbb9` | Borders and separators |
+| Ocean teal `#236b6b` | Links and keyboard focus |
+| Pale blue `#e8f2f0` | Hero, footer and information backgrounds |
+| Warm sand `#f5efe6` | Main page background |
+| Sea green `#6ca89b` | Decorative accents |
+| Pale sea green `#c8dfd8` | Tinted backgrounds |
+| Muted blue-green `#d4e2df` | Tinted backgrounds |
+| Pale grey-green `#f0f5f3` | Light accent backgrounds |
+| Golden sand `#c4a47c` | Decorative shadows |
+| Light sand `#e5d5bf` | Badge backgrounds |
+| Cream `#f7efe5` | Light accent backgrounds |
+| Muted gold `#d9bf91` | Decorative accents |
+| Pale gold `#ecdfc5` | Tinted backgrounds |
+| Light cream `#faf4e8` | Warning backgrounds |
+| Green `#39836b` | Success indicators |
+| Amber `#d9a441` | Warning indicators |
+| Red `#c94b4b` | Error indicators |
+| Pale red `#fff0f0` | Error backgrounds |
 
 | Text colour | Background colour | Contrast ratio | Measured with |
 | --- | --- | --- | --- |
-| TODO: | TODO: | TODO: | TODO: |
+| Deep teal `#173f43` | Warm sand `#f5efe6` | 10.05:1 | WCAG contrast formula |
+| Deep teal `#173f43` | Warm white `#fffcf7` | 11.22:1 | WCAG contrast formula |
+| Deep teal `#173f43` | Pale blue `#e8f2f0` | 10.06:1 | WCAG contrast formula |
+| Deep teal `#173f43` | Light sand `#e5d5bf` | 7.99:1 | WCAG contrast formula |
+| White `#ffffff` | Deep teal `#173f43` | 11.48:1 | WCAG contrast formula |
+| Muted teal `#526565` | Warm sand `#f5efe6` | 5.39:1 | WCAG contrast formula |
+| Muted teal `#526565` | Warm white `#fffcf7` | 6.02:1 | WCAG contrast formula |
+| Muted teal `#526565` | Pale blue `#e8f2f0` | 5.40:1 | WCAG contrast formula |
+| Ocean teal `#236b6b` | Warm sand `#f5efe6` | 5.42:1 | WCAG contrast formula |
+| Ocean teal `#236b6b` | Warm white `#fffcf7` | 6.06:1 | WCAG contrast formula |
+| Ocean teal `#236b6b` | Pale blue `#e8f2f0` | 5.43:1 | WCAG contrast formula |
 
-- **Our fonts and sizes:** TODO:
-- **Why these colours and fonts fit our users:** TODO:
+- **Our fonts and sizes:** Hanken Grotesk is used for headings and body text. The main heading uses a font weight of 650, while other headings use 600. Responsive font sizes maintain a clear visual hierarchy across screen widths.
+- **Why these colours and fonts fit our users:** The warm sand tones and muted coastal colours reflect the relaxed atmosphere of a beach club. Deep teal provides strong contrast on light backgrounds. The lighter heading weights create a calmer and more refined appearance, while the sans-serif typeface keeps information easy to read.
+
 
 ## Layout at phone and laptop width
 
@@ -77,8 +111,9 @@ laptop, the cards are three in a row and the filters stay visible on the left.
 
 | Page | On a phone (390 px wide) | On a laptop (1100 px wide) |
 | --- | --- | --- |
-| TODO: | TODO: | TODO: |
-| TODO: | TODO: | TODO: |
+| Home | Heading, introduction, button and image stacked vertically. | Text and image displayed side by side. |
+| Beach spots | Introduction followed by beach spot cards in a single column. | Wider overview with more space for beach spot information. |
+| Beach spot detail | Practical information, facilities and booking form stacked vertically. | Beach spot information and practical details arranged across a wider layout. |
 
 ## The principles we applied
 
@@ -102,9 +137,10 @@ events list and on each event's page.
 
 | Principle | What we did | Where it shows on our site |
 | --- | --- | --- |
-| TODO: | TODO: | TODO: |
-| TODO: | TODO: | TODO: |
-| TODO: | TODO: | TODO: |
+| Visibility of system status | Displayed the number of available beach spots. | Booking form on the beach spot detail page. |
+| Error prevention | Clearly marked required and optional fields. | Booking form. |
+| Fitts's Law | Used large buttons and input fields for easier interaction. | Homepage and booking form. |
+| Signifiers | Used underlined links and clearly recognisable buttons. | Facility links and booking buttons. |
 
 ## Forms and feedback
 
@@ -125,18 +161,19 @@ event is full, the event now shows "Full", and the name and e-mail address stay 
 
 </td></tr></table>
 
-**Form:** TODO: the name of the form, and the page it is on
+**Form:** Beach spot reservation form on the beach spot detail page.
 
 | State | What the user sees |
 | --- | --- |
-| Empty | TODO: |
-| Pending | TODO: |
-| Invalid | TODO: |
-| Full | TODO: |
-| Failed | TODO: |
-| Repeated | TODO: |
-| Saved | TODO: |
+| Empty | The time slot, name and email address are required. Group size and note are optional. |
+| Pending | The form indicates that the reservation is being processed. |
+| Invalid | The user receives feedback about missing or incorrect information. |
+| Full | The user is informed that the selected beach spot is no longer available. |
+| Failed | The user receives feedback when the reservation cannot be completed. |
+| Repeated | Duplicate requests should not create multiple reservations. |
+| Saved | A confirmation page informs the user that the reservation has been saved. |
 
+The empty state has been visually checked. The remaining states will be verified during further testing.
 ## What makes it our own
 
 <table width="100%"><tr></tr><tr><td>
@@ -149,5 +186,8 @@ first. We kept the starter's form layout, because most of our users reserve on a
 
 </td></tr></table>
 
-- **What differs from the starter:** TODO: layout, fonts, images, words
-- **What we kept from the starter, and why it fits our users:** TODO:
+- **What differs from the starter:** We introduced a coastal colour palette and lighter heading weights to create a calmer beach club atmosphere. We replaced the original cycling-related content with beach spot descriptions, capacity information, facilities and reservation instructions. We also added facility links and a group size field to support beach reservations.
+
+- **What we kept from the starter, and why it fits our users:** We kept the responsive page structure, clear navigation and booking form layout because they help visitors find information and make reservations on both phones and laptops.
+
+Further changes to the layout, logo and photography are planned before the Final Hand-in to give DUNE Beach Club a more distinctive visual identity.
