@@ -38,6 +38,18 @@ export default async function ContactPage() {
           <dd className="min-w-0 [overflow-wrap:anywhere]">{facts.place}</dd>
         </dl>
       )}
+      <iframe
+        title="Map of Knokke-Heist"
+        src="https://www.openstreetmap.org/export/embed.html?bbox=3.265%2C51.345%2C3.315%2C51.365&layer=mapnik&marker=51.355%2C3.290"
+        loading="lazy"
+        className="h-80 w-full max-w-(--container-reading) rounded-frame border border-line"
+      />
+      <p>Indicative location — fictional beach club.</p>
+      <p>
+        <a href="https://www.openstreetmap.org/?mlat=51.355&mlon=3.290#map=15/51.355/3.290">
+          Open map in OpenStreetMap
+        </a>
+      </p>
     </PlainPage>
   )
 }
