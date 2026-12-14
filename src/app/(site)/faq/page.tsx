@@ -13,11 +13,18 @@ const questions = [
     answer:
       'Each beach spot offers its own selection of facilities for a comfortable day by the sea. You can discover the included amenities on the individual beach spot pages before making your reservation.',
   },
+
   {
-    question: 'What are your opening hours?',
+    question: 'When is DUNE Beach Club open?',
     answer:
-      'Our beachside experiences run from 10:00 to 18:00. Please check the available dates and time slots when planning your visit.',
+      'Our summer season runs from May through September. We are open daily from 10:00 to 18:00, weather permitting.',
   },
+  {
+    question: 'What happens in case of bad weather?',
+    answer:
+      'As an outdoor beach club, DUNE may close during heavy rain, strong winds or unsafe beach conditions.',
+  },
+
   {
     question: 'How many guests can I bring?',
     answer:
@@ -70,18 +77,19 @@ export default function FAQPage() {
       </div>
 
       <div className={styles.closing}>
-        <p className={styles.eyebrow}>YOUR BEACHSIDE ESCAPE</p>
+        <p className={styles.eyebrow}>Get in touch</p>
 
-        <h2>Your day. Your space. Your coast.</h2>
+        <h2>Still have a question?</h2>
 
-        <p>Find the perfect setting for your next beach day.</p>
+        <p>We&apos;re happy to help you plan your day at DUNE.</p>
 
-        <Link href="/beach-spots" className={styles.button}>
-          Explore our beach spots
+        <Link href="/contact" className={styles.button}>
+          Contact us
+          <span aria-hidden="true">→</span>
         </Link>
 
-        <Link href="/contact" className={styles.contact}>
-          Still have a question? Contact us
+        <Link href="/beach-spots" className={styles.contact}>
+          Explore our beach spots
         </Link>
       </div>
     </section>
