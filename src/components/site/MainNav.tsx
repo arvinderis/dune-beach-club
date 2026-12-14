@@ -42,7 +42,7 @@ export function MainNav({
         type="button"
         aria-label={menuOpen ? 'Close menu' : 'Open menu'}
         aria-expanded={menuOpen}
-        aria-controls="mobile-navigation"
+        aria-controls="main-navigation"
         onClick={() => setMenuOpen(!menuOpen)}
         className="flex size-11 items-center justify-center text-ink lg:hidden"
       >
@@ -59,50 +59,36 @@ export function MainNav({
         </svg>
       </button>
 
-      <nav aria-label="Main" className="hidden lg:block">
-        <ul className="flex flex-wrap items-center gap-x-4 gap-y-2 lg:gap-x-6">
-          {links.map(({ href, label }) => {
-            const current = currentFor(href, pathname)
-
-            return (
-              <li key={href}>
-                <Link
-                  href={href}
-                  aria-current={current}
-                  className={cn(
-                    'relative flex min-h-11 items-center whitespace-nowrap px-1 text-sm font-medium tracking-wide text-ink no-underline transition-colors duration-200',
-                    'after:absolute after:inset-x-1 after:bottom-1 after:h-px after:bg-current after:transition-transform after:duration-200',
-                    current ? 'after:scale-x-100' : 'after:scale-x-0 hover:after:scale-x-100',
-                  )}
-                >
-                  {label}
-                </Link>
-              </li>
-            )
-          })}
-        </ul>
-      </nav>
-
       <nav
-        id="mobile-navigation"
-        aria-label="Mobile navigation"
-        hidden={!menuOpen}
-        className="w-full basis-full border-t border-ink/15 pt-5 pb-4 lg:hidden"
+        id="main-navigation"
+        aria-label="Main"
+        className={cn(
+          'w-full basis-full border-t border-ink/15 pt-5 pb-4',
+          'lg:block lg:w-auto lg:basis-auto lg:border-0 lg:p-0',
+          menuOpen ? 'block' : 'hidden',
+        )}
       >
-        <ul className="grid">
+        <ul className="grid lg:flex lg:flex-wrap lg:items-center lg:gap-x-6 lg:gap-y-2">
           {links.map(({ href, label }) => {
             const current = currentFor(href, pathname)
 
             return (
-              <li key={href} className="border-b border-ink/10">
+              <li key={href} className="border-b border-ink/10 lg:border-0">
                 <Link
                   href={href}
                   aria-current={current}
                   onClick={() => setMenuOpen(false)}
-                  className="flex min-h-14 items-center justify-between font-serif text-2xl text-ink no-underline"
+                  className={cn(
+                    'relative flex min-h-14 items-center justify-between font-serif text-2xl text-ink no-underline',
+                    'lg:min-h-11 lg:whitespace-nowrap lg:px-1 lg:font-sans lg:text-sm lg:font-medium lg:tracking-wide',
+                    'lg:after:absolute lg:after:inset-x-1 lg:after:bottom-1 lg:after:h-px lg:after:bg-current lg:after:transition-transform lg:after:duration-200',
+                    current
+                      ? 'lg:after:scale-x-100'
+                      : 'lg:after:scale-x-0 lg:hover:after:scale-x-100',
+                  )}
                 >
                   {label}
-                  <span aria-hidden="true" className="font-sans text-sm">
+                  <span aria-hidden="true" className="font-sans text-sm lg:hidden">
                     →
                   </span>
                 </Link>
