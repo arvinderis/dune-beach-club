@@ -43,15 +43,18 @@ list and each event's page. Status: checked.
 
 | Content | User question | Source | Kept up to date by (a role) | Pages | Status |
 | --- | --- | --- | --- | --- | --- |
-| Beach spot types and descriptions | What can I reserve? | Beach spot records | Informational task | Beach spots, detail pages | Checked |
-| Capacity | How many people can fit? | Beach spot records | Content model and data | Detail pages | Checked |
-| Facilities | What is included? | Facility records | Informational task | Detail pages, facility pages | Written |
-| Prices per day | How much does it cost? | Proposed beach club price list | Informational task | Detail pages | To write |
-| Dates and opening hours | When can I visit? | Beach spot and time slot records | Content model and data | Beach spots, detail pages | Checked |
+| Beach spot types and descriptions | What can I reserve? | Beach spot records | Informational task | Home, Beach spots, detail pages | Checked |
+| Capacity | How many people can fit? | Beach spot records | Content model and data | Rates, detail pages | Checked |
+| Facilities | What is included? | Facility records | Informational task | Rates, detail pages, facility pages | Checked |
+| Prices per day | How much does it cost? | Beach club price list | Informational task | Rates | Checked |
+| Dates and opening hours | When can I visit? | Beach spot and time slot records | Content model and data | Rates, Contact, detail pages | Checked |
 | Availability | Is my preferred beach spot available? | Time slots and bookings | Transactional task | Detail pages | Checked |
 | Reservation details | What information must I provide? | Booking form | Transactional task | Detail pages | Checked |
 | Booking confirmation | Was my reservation successful? | Booking confirmation page | Transactional task | Confirmation page | Checked |
-| Location and contact details | Where is the beach club? | Site facts | Informational task | Home, Contact, detail pages | Checked |
+| Location and contact details | Where is the beach club? | Site facts and OpenStreetMap | Informational task | Contact | Checked |
+| Beach club experience | What can I expect during my visit? | Project content and photography | Informational task | Home, Experience, About | Checked |
+| Frequently asked questions | What should I know before visiting? | Project information and booking rules | Informational task | FAQ | Checked |
+| Photography | What does the beach club experience look like? | Unsplash photography | Design and accessibility | Home, Rates, Experience, About, detail pages | Checked |
 | Privacy information | What happens to my personal details? | Booking fields and privacy policy | Content model and data | Privacy | Written |
 
 ## Content model
@@ -108,12 +111,15 @@ event's page (`/events/<slug>`), which shows the seats left and the reservation 
 
 | Page | Address | Its job | Leads to |
 | --- | --- | --- | --- |
-| Home | `/` | Introduces DUNE Beach Club | Beach spots, About, Contact |
-| Beach spots | `/beach-spots` | Shows the available types of beach spots | Beach spot detail |
+| Home | `/` | Introduces DUNE Beach Club and its beach spots | Beach spots, Rates, Experience |
+| Beach spots | `/beach-spots` | Shows the beach spot types and allows visitors to filter by facility | Beach spot detail |
 | Beach spot detail | `/beach-spots/<slug>` | Shows capacity, facilities, availability and the reservation form | Facility detail, confirmation |
 | Facility detail | `/facilities/<slug>` | Describes a facility and shows the beach spots that offer it | Beach spot detail |
-| About | `/about` | Introduces the beach club and its facilities | Contact |
-| Contact | `/contact` | Provides location and contact information | Home |
+| Experience | `/experience` | Presents the atmosphere and experience of a day at DUNE | Beach spots |
+| Rates | `/prices` | Compares daily prices, capacities and included facilities | Beach spot detail |
+| About | `/about` | Introduces the beach club, its identity and location | Contact |
+| FAQ | `/faq` | Answers common questions about visiting and reservations | Contact, Beach spots |
+| Contact | `/contact` | Provides contact information, opening hours and an interactive map | FAQ, Beach spots |
 
 | Page that does not count | Address |
 | --- | --- |
@@ -132,10 +138,9 @@ users use, and give your reason where a choice was not obvious.
 
 </td></tr></table>
 
-- **The words in our main menu:** Home, Beach spots, About, Contact.
-- **Why users will understand these words:** We chose short, familiar and descriptive labels. "Beach spots" refers directly to the sunbeds, Bali beds and private cabanas that visitors can explore and reserve. "Home", "About" and "Contact" are familiar navigation labels that help visitors find general information and contact details.
+- **The words in our main menu:** Home, Beach spots, Experience, Rates, About, FAQ, Contact.
+- **Why users will understand these words:** We chose short, familiar and descriptive labels. "Beach spots" refers to the sunbeds, Bali beds and private cabanas that visitors can reserve. "Rates" makes pricing easy to find, while "Experience" introduces the atmosphere of the beach club. "About", "FAQ" and "Contact" provide practical and background information.
 ## Each user task, step by step
-
 <table width="100%"><tr></tr><tr><td>
 
 **Guidance.** Write a numbered list per task, and add a line for each step. Each step names the
@@ -154,8 +159,8 @@ steps on the live site without asking you.
 
 **Task 1:** Reserve a beach spot for a selected date (primary, transactional).
 
-1. On the home page, the user selects "Beach spots" in the main menu.
-2. On the Beach spots page, the user opens a preferred beach spot, for example "Sunbed".
+1. On the home page, the user selects "Reserve your spot".
+2. The Beach spots page opens, where the user chooses a preferred beach spot, such as a Bali bed.
 3. On the beach spot detail page, the user scrolls to "Book a time slot" and selects an available date and time under "Choose a time".
 4. The user enters fictional details in "Your name" and "Your e-mail address". The fields "How many people" and "Note" are optional.
 5. The user clicks **Book this slot**.
@@ -163,10 +168,8 @@ steps on the live site without asking you.
 
 **Task 2:** Compare beach spots and find a suitable option (secondary, informational).
 
-1. On the home page, the user selects "Beach spots" in the main menu.
-2. On the Beach spots page, the user opens a beach spot, for example "Sunbed".
-3. On the detail page, the user checks the capacity under "At a glance" and the included facilities under "Facilities".
-4. The user selects "Beach spots" again and opens another option, such as "Bali bed" or "Private cabana", to compare capacity and facilities.
-5. The user identifies a beach spot that suits their needs.
-
-Current limitation: daily prices have not yet been added. Comparing prices is planned before the final hand-in.
+1. On the home page, the user selects "Rates" in the main menu.
+2. The Rates page presents the daily prices, capacities and included facilities of sunbeds, Bali beds and private cabanas.
+3. The user compares the three options based on their budget, group size and preferred facilities.
+4. The user opens the preferred beach spot to view further details and availability.
+5. The user identifies a beach spot that suits their needs and knows its daily price.
