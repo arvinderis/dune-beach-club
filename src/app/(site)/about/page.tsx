@@ -113,7 +113,7 @@ export default async function AboutPage() {
           Behind the project
         </p>
 
-        <p className="text-sm leading-relaxed text-ink/70">
+        <p className="text-sm leading-relaxed text-ink">
           DUNE Beach Club is a fictional university project created for the course Creating Value
           with Websites. It does not operate as a real commercial beach club.
         </p>
@@ -123,11 +123,11 @@ export default async function AboutPage() {
             Photography credits
           </h3>
 
-          <p className="mb-6 text-xs leading-relaxed text-ink/60">
+          <p className="mb-6 text-xs leading-relaxed text-ink">
             Photography sourced from Unsplash.
           </p>
 
-          <div className="flex flex-wrap justify-center gap-x-6 gap-y-3 text-xs text-ink/70">
+          <div className="flex flex-wrap justify-center gap-x-6 gap-y-3 text-xs text-ink">
             {[
               {
                 name: 'Petr Vysohlid',

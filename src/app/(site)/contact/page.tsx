@@ -49,7 +49,7 @@ export default async function ContactPage() {
 
           <dl className="mt-10">
             <div className="border-b border-ink/20 pb-7">
-              <dt className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-ink/65">
+              <dt className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-ink">
                 Location
               </dt>
 
@@ -63,7 +63,7 @@ export default async function ContactPage() {
             </div>
 
             <div className="border-b border-ink/20 py-7">
-              <dt className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-ink/65">
+              <dt className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-ink">
                 Summer season
               </dt>
 
@@ -71,26 +71,26 @@ export default async function ContactPage() {
             </div>
 
             <div className="border-b border-ink/20 py-7">
-              <dt className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-ink/65">
+              <dt className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-ink">
                 Beach hours
               </dt>
 
               <dd className="font-serif text-2xl text-ink">10:00 — 18:00</dd>
 
-              <dd className="mt-2 text-sm italic leading-relaxed text-ink/70">
+              <dd className="mt-2 text-sm italic leading-relaxed text-ink">
                 Open daily, weather permitting.
               </dd>
             </div>
 
             {facts.email && (
               <div className="border-b border-ink/20 py-7">
-                <dt className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-ink/65">
+                <dt className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-ink">
                   E-mail
                 </dt>
 
                 <dd className="text-base text-ink [overflow-wrap:anywhere]">{facts.email}</dd>
 
-                <dd className="mt-2 text-xs leading-relaxed text-ink/65">
+                <dd className="mt-2 text-xs leading-relaxed text-ink">
                   Demonstration address only.
                 </dd>
               </div>
@@ -115,7 +115,7 @@ export default async function ContactPage() {
           />
 
           <div className="mt-4 flex flex-wrap items-center justify-between gap-4">
-            <p className="text-xs leading-relaxed text-ink/65">
+            <p className="text-xs leading-relaxed text-ink">
               Indicative location — fictional beach club.
             </p>
 
@@ -154,7 +154,7 @@ export default async function ContactPage() {
         </Link>
       </section>
 
-      <p className="mx-auto mt-12 max-w-2xl text-center text-xs leading-relaxed text-ink/60">
+      <p className="mx-auto mt-12 max-w-2xl text-center text-xs leading-relaxed text-ink">
         DUNE Beach Club is a fictional university project created by Team 3 for the course Creating
         Value with Websites. All contact details and locations are for demonstration purposes only.
       </p>
