@@ -26,8 +26,9 @@ many people who open an event's page go on to reserve a seat (requirement R1).
 
 </td></tr></table>
 
-- **The question:** TODO: one sentence
-- **The need or requirement behind it:** TODO:
+- **The question:** Which analytics tool should we use to understand how visitors use DUNE Beach Club?
+- **The need or requirement behind it:** We want to understand which pages visitors explore and whether they reach the reservation confirmation page after completing our primary user task (R1).
+
 
 ## Options considered
 
@@ -45,8 +46,8 @@ opens an event's page.
 
 | Option | What it would give | What it would cost |
 | --- | --- | --- |
-| No analytics | TODO: | TODO: |
-| TODO: | TODO: | TODO: |
+| No analytics | No visitor tracking or usage statistics. | Free, with no additional setup or maintenance. |
+| Vercel Web Analytics | Visitor statistics, page views, popular pages and device information through the existing Vercel dashboard. | Free within the Hobby plan limit of 50,000 events per month, with minimal setup and maintenance. |
 
 ## The decision
 
@@ -63,10 +64,10 @@ the browser's Network tab open, and saw the request named `view` that records a 
 
 </td></tr></table>
 
-- **We chose:** TODO:
-- **What we installed, and where its settings are:** TODO:
-- **How we checked that it does what we expected:** TODO:
-- **Who took part in the decision:** TODO:
+- **We chose:** Vercel Web Analytics.
+- **What we installed, and where its settings are:** We integrated the `@vercel/analytics` package into `src/app/(site)/layout.tsx`. Analytics can be managed through the Analytics section of our Vercel project. The integration was introduced in pull request #16.
+- **How we checked that it does what we expected:** On 14 December 2026, we completed a successful Bali bed reservation on the live website. We then checked the Vercel Analytics dashboard and confirmed that the reservation confirmation page (`/beach-spots/bali-bed/booked`) had recorded one visitor and one page view.
+- **Who took part in the decision:** Arvin, Arjen, Gust, Henri, Wyl.
 
 ## Why
 
@@ -81,8 +82,8 @@ will answer our question.
 
 </td></tr></table>
 
-- **Why we chose it:** TODO: each reason with what you checked
-- **What this evidence cannot tell us:** TODO:
+- **Why we chose it:** Our website is already hosted on Vercel, so no additional platform or hosting account is required. Vercel's official documentation confirms that the Hobby plan includes basic website analytics without additional costs within its usage limits. Its privacy-focused approach also fits our fictional educational project.
+- **What this evidence cannot tell us:** Page views alone cannot explain why visitors abandon a reservation or prove that every confirmation page view represents a unique saved booking.
 
 ## Consequences
 
@@ -96,11 +97,11 @@ leave the tool, we remove the setting and switch Analytics off in Vercel.
 
 </td></tr></table>
 
-- **Its cost in money and in time:** TODO:
-- **Who maintains it:** TODO:
-- **What we give up:** TODO: what you cannot learn, and what the free plan leaves out
-- **How we could leave the tool later:** TODO:
-- **The data it collects about our users, and whether it needs a cookie banner:** TODO:
+- **Its cost in money and in time:** No additional financial cost within the Hobby plan limits. The integration requires minimal setup and occasional monitoring.
+- **Who maintains it:** The releases and repository role (Arvin).
+- **What we give up:** The Hobby plan does not include custom events and has a reporting window of one month. Confirmation page views provide an indication of completed reservations, but the booking database remains the authoritative source.
+- **How we could leave the tool later:** Remove the Analytics component and its import from the site layout, remove the package if it is no longer needed, and disable Web Analytics in the Vercel dashboard.
+- **The data it collects about our users, and whether it needs a cookie banner:** Vercel collects anonymous website usage statistics, including page views, referrers, approximate location, browser and device information. It does not use analytics cookies, so this integration does not itself require a cookie consent banner. Reservation names and email addresses are not intentionally sent to analytics.
 
 ## Facts read on
 
@@ -115,7 +116,9 @@ limits change, so the date tells the next reader how old the facts are. Add a ro
 
 | Page | Its link | Read on |
 | --- | --- | --- |
-| TODO: | TODO: | TODO: date |
+| Vercel Web Analytics | https://vercel.com/docs/analytics | 14 December 2026 |
+| Pricing for Web Analytics | https://vercel.com/docs/analytics/limits-and-pricing | 14 December 2026 |
+| Privacy and Compliance | https://vercel.com/docs/analytics/privacy-policy | 14 December 2026 |
 
 ## Review when
 
@@ -129,4 +132,4 @@ because the free plan cannot answer that.
 
 </td></tr></table>
 
-TODO: when to review it.
+We review this decision when we need more detailed reservation conversion statistics, longer reporting periods or when the website approaches the free plan usage limit.
