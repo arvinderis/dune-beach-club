@@ -46,15 +46,6 @@ export default async function HomePage() {
     })
   ).docs[0]
 
-  const clinic = (
-    await payload.find({
-      collection: 'clinics',
-      sort: '-createdAt',
-      depth: 0,
-      limit: 1,
-    })
-  ).docs[0]
-
   const facts = await payload.findGlobal({
     slug: 'site-facts',
     depth: 0,
@@ -91,7 +82,7 @@ export default async function HomePage() {
         image={imageFrom(picture)}
         actions={
           <Link
-            href={clinic ? `/beach-spots/${clinic.slug}` : '/beach-spots'}
+            href="/beach-spots"
             className="inline-flex min-h-[56px] items-center justify-center gap-6 border border-sand bg-sand px-10 py-4 text-sm font-semibold uppercase tracking-[0.15em] text-ink no-underline transition-colors duration-300 hover:bg-ink hover:text-white focus-visible:outline-white"
           >
             Reserve your spot
