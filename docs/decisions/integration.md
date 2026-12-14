@@ -25,8 +25,8 @@ a seat need to find the building (requirement R4).
 
 </td></tr></table>
 
-- **The question:** TODO: one sentence
-- **The need or requirement behind it:** TODO:
+- **The question:** Which map service should we integrate to help visitors locate DUNE Beach Club?
+- **The need or requirement behind it:** Visitors planning a day at DUNE Beach Club need to understand its location on the Belgian coast. We want to provide this information directly on our Contact page.
 
 ## Options considered
 
@@ -52,8 +52,8 @@ no data to anyone, but a user must look up the way in another app.
 
 | Option | What it would give | What it would cost |
 | --- | --- | --- |
-| No integration | TODO: | TODO: |
-| TODO: | TODO: | TODO: |
+| No integration | Location information as plain text on the Contact page. Visitors would need to look up the location themselves. | Free, with no additional setup or maintenance. |
+| OpenStreetMap | An interactive map showing the indicative location of DUNE Beach Club in Knokke-Heist. Visitors can explore the surrounding area without leaving our website. | No additional financial cost for our current embedded map, with minimal setup and maintenance. |
 
 ## The decision
 
@@ -70,10 +70,10 @@ laptop: the map shows the marker on the library.
 
 </td></tr></table>
 
-- **We chose:** TODO:
-- **What we installed, and where its settings are:** TODO:
-- **How we checked that it does what we expected:** TODO:
-- **Who took part in the decision:** TODO:
+- **We chose:** OpenStreetMap.
+- **What we installed, and where its settings are:** We embedded an interactive OpenStreetMap map using an iframe on the Contact page in `src/app/(site)/contact/page.tsx`. The map location and display settings are configured directly in the page code. The integration was introduced in pull request #17.
+- **How we checked that it does what we expected:** On 14 December 2026, we opened the Contact page on the live website and verified that the OpenStreetMap map loaded correctly and that visitors could zoom in and out.
+- **Who took part in the decision:** Arvin, Arjen, Gust, Henri, Wyl.
 
 ## Why
 
@@ -88,8 +88,8 @@ us how many users would look at a map.
 
 </td></tr></table>
 
-- **Why we chose it:** TODO: each reason with what you checked
-- **What this evidence cannot tell us:** TODO:
+- **Why we chose it:** OpenStreetMap provides an embeddable interactive map without requiring an additional account or API key for our implementation. Its official documentation describes how to embed a map using HTML. This is a simple solution that fits our educational project and its budget. The map helps visitors understand the location of DUNE Beach Club and its coastal surroundings.
+- **What this evidence cannot tell us:** The documentation cannot tell us how often visitors will use the map or whether it improves their experience. Since DUNE Beach Club is fictional, the map represents an indicative location rather than an actual operating beach club.
 
 ## Consequences
 
@@ -103,12 +103,12 @@ privacy page says so. When the service is down, the page still shows the address
 
 </td></tr></table>
 
-- **The accounts it needs, and its cost in money and in time:** TODO:
-- **Who maintains it:** TODO:
-- **What we give up:** TODO:
-- **How we could leave the service later:** TODO:
-- **The personal data that leaves our site, and whether it needs a cookie banner:** TODO:
-- **What happens to our site when the service is down:** TODO:
+- **The accounts it needs, and its cost in money and in time:** No additional account, API key or financial cost for our current implementation. Setup and maintenance require minimal development time.
+- **Who maintains it:** The releases and repository role (Arvin).
+- **What we give up:** We depend on an external map service and have limited control over its appearance and availability. OpenStreetMap attribution must remain visible.
+- **How we could leave the service later:** Remove the embedded iframe and external map link from the Contact page. The location information can remain as plain text, or another map service can be integrated.
+- **The personal data that leaves our site, and whether it needs a cookie banner:** When the embedded map loads, the visitor's browser connects to OpenStreetMap. This may disclose the visitor's IP address and technical browser information. Reservation names and email addresses are not sent by our map integration. The integration does not intentionally use tracking cookies. Any non-essential cookies or similar storage introduced by the external service would require a consent review.
+- **What happens to our site when the service is down:** The embedded map may become unavailable, but the Contact page still displays the location information as text. The reservation system does not depend on OpenStreetMap.
 
 ## Facts read on
 
@@ -123,7 +123,9 @@ limits change, so the date tells the next reader how old the facts are. Add a ro
 
 | Page | Its link | Read on |
 | --- | --- | --- |
-| TODO: | TODO: | TODO: date |
+| OpenStreetMap - Export and embedding | https://wiki.openstreetmap.org/wiki/Export | 14 December 2026 |
+| OpenStreetMap Foundation - Privacy Policy | https://osmfoundation.org/wiki/Privacy_Policy | 14 December 2026 |
+| OpenStreetMap - Copyright and License | https://www.openstreetmap.org/copyright | 14 December 2026 |
 
 ## Review when
 
@@ -136,4 +138,4 @@ enough.
 
 </td></tr></table>
 
-TODO: when to review it.
+We review this decision when the location changes, the embedded map stops working, the provider changes its usage or privacy policies, or we need more advanced map functionality.
