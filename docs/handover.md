@@ -1,5 +1,7 @@
 # Hand-over
 
+**Written by:** Arvin, Arjen, Gust, Henri, Wyl
+
 Everything the next owner of this site needs. Never write a
 password, a secret or a connection string in this file.
 
@@ -28,16 +30,19 @@ repository must be transferred to the library before that member leaves.
 
 </td></tr></table>
 
-- **Live site:** TODO: its address
-- **Repository:** TODO: its address
-- **Admin screen:** TODO: its address
+- **Live site:** https://dune-beach-club.vercel.app
+- **Repository:** https://github.com/arvinderis/dune-beach-club
+- **Admin screen:** https://dune-beach-club.vercel.app/admin
 
 | Service | What it holds | Owner (account name, not the password) |
 | --- | --- | --- |
-| GitHub | the code | TODO: |
-| Vercel | the live site and its settings | TODO: |
-| Neon | the database (connected through Vercel) | TODO: |
-| Vercel Blob | the images | TODO: |
+| GitHub | The code and project documentation | arvinderis |
+| Vercel | The live site and its settings | arvinderis (workspace: arvin-e9ba) |
+| Neon | The database (neon-blue-diamond) | Managed through the Vercel workspace arvin-e9ba |
+| Vercel Blob | Website images and media (dune-beach-club-blob) | arvinderis (workspace: arvin-e9ba) |
+
+
+Arvin manages the technical configuration and environment variables. Production secrets are stored in Vercel's environment settings, while local secrets are stored in `.env.local`. No passwords or connection strings are included in this document.
 
 <table width="100%"><tr></tr><tr><td>
 
@@ -63,12 +68,12 @@ without help.
 
 | Responsibility | Owner (a role) | Who can log in | Last tested |
 | --- | --- | --- | --- |
-| Content | TODO: | TODO: | TODO: |
-| Access | TODO: | TODO: | TODO: |
-| Updates | TODO: | TODO: | TODO: |
-| Monitoring | TODO: | TODO: | TODO: |
-| Backup and restore | TODO: | TODO: | TODO: |
-| Ownership | TODO: | TODO: | TODO: |
+| Content | Content model and data role | Arvin through Payload Admin | 14 December 2026 |
+| Access | Releases and repository role | Arvin | Never |
+| Updates | Releases and repository role | Arvin through GitHub and Vercel | Never |
+| Monitoring | Releases and repository role | Arvin through Vercel and Payload Admin | 14 December 2026 |
+| Backup and restore | Content model and data role | Arvin through the Vercel database integration | Not verified |
+| Ownership | Releases and repository role | Arvin through GitHub and Vercel | Never |
 
 <table width="100%"><tr></tr><tr><td>
 
@@ -80,9 +85,9 @@ developer.
 
 </td></tr></table>
 
-- **Who edits which content in `/admin`:** TODO:
-- **How a new editor gets an account:** TODO:
-- **What needs a developer:** TODO:
+- **Who edits which content in `/admin`:** Authorised administrators can manage beach spots, facilities, time slots, bookings, media and editable page content through Payload Admin.
+- **How a new editor gets an account:** The administrator creates an account and checks its access permissions before granting access.
+- **What needs a developer:** Changes to the website design, navigation, hard-coded content, booking logic, database structure and integrations require a developer.
 
 ## Left out, and in which order
 
@@ -100,11 +105,15 @@ Test it before the library announces the site.
 
 </td></tr></table>
 
-1. TODO: the first thing to build next, and what users lose without it
-2. TODO: the next one, and what users lose without it
+1. Screen reader accessibility testing: visitors who rely on assistive technology may encounter difficulties that have not yet been identified.
+2. Testing under slow or interrupted network conditions: visitors may be unsure whether their reservation has been saved.
+3. Database backup and restore verification: booking and content data could be difficult to recover after a database failure.
+4. Waiting list: visitors cannot receive a notification when a fully booked beach spot becomes available.
+5. Customer accounts: visitors cannot view or manage their previous reservations through a personal account.
+6. Online food and drink ordering: visitors cannot order refreshments through the website.
 
-- **What does not work yet, or could break:** TODO:
-- **What to do about it:** TODO:
+- **What does not work yet, or could break:** Database recovery has not been verified. Screen reader accessibility and booking behaviour under slow or interrupted network conditions remain untested. External services may become temporarily unavailable.
+- **What to do about it:** Verify database backup and restore, complete the outstanding accessibility and network tests, and regularly check the availability of the live website and its integrations.
 
 ## How you will know it works
 
@@ -118,8 +127,9 @@ before an event, do the reservation task yourself on the live site.
 
 </td></tr></table>
 
-- TODO: what is counted, where it is read, and the number that makes the owner act
-- TODO: a second measure, in the same way
+- Reservations: Check saved bookings in Payload Admin every week. If 0 reservations are recorded over 7 days during an active testing period, perform a test reservation on the live website.
+- Reservation confirmation page views: Check Vercel Analytics weekly. If 0 confirmation page views are recorded during a week with successful test reservations, investigate the analytics integration.
+- Deployment failures: Check GitHub Actions and Vercel after every deployment. If 1 or more required checks fail, investigate and resolve the issue before releasing the change.
 
 How to run, change and deploy the site safely:
 
@@ -136,7 +146,7 @@ member has tried it on the preview.
 </td></tr></table>
 
 - On your own computer: `docs/guides/local-setup.md`.
-- TODO: anything your project does differently, or write "Nothing different".
+- Local and production environments use separate databases and media storage. Content and media changes made locally must also be applied to the production environment when needed.
 - A change reaches the live site through `main`. Never use Vercel's "Promote to Production": use
   Redeploy, and check that the build log shows `MIGRATIONS: verified committed migrations`.
 - **How a change goes live:** A change to the code goes live through a branch and a pull request
@@ -145,4 +155,3 @@ member has tried it on the preview.
 - **How we go back:** To go back to the version before, use **Revert** on the merged pull request on
   GitHub. It opens a new pull request that undoes the change: merge it like any other, so that its
   build runs. A revert leaves the database as it is: a migration that has already run stays.
-- TODO: keep the steps "How a change goes live" and "How we go back" or change them, then delete this line.
