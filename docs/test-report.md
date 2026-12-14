@@ -85,7 +85,7 @@ and a child without asking.
 - **What we changed:** We replaced "1 place left" with "1 beach spot available" and "Full" with "Fully booked" to make the availability status clearer.
 - **Pull request:** #11
 
-**Retest:** Not run yet. The same task will be tested again before the final team hand-in.
+**Retest:** On 14 December 2026, a test participant completed a reservation on the live DUNE Beach Club website after the availability wording had been improved. The participant successfully reserved a Bali bed and reached the booking confirmation page. We also verified that the reservation was saved in the admin interface.
 
 ## The release check
 
@@ -102,9 +102,9 @@ see, and we fixed it. Decision: release, with one follow-up: a test with a scree
 
 </td></tr></table>
 
-- **Device and browser:** Not run yet.
-- **What we found with the keyboard only, and at phone width:** Not run yet.
-- **Our decision:** Not run yet.
+- **Device and browser:** MacBook with Google Chrome, connected to a home Wi-Fi network. Testing was conducted on 14 December 2026 on the live website, including a simulated mobile viewport of 390px.
+- **What we found with the keyboard only, and at phone width:** Both primary and secondary user tasks were completed successfully using only the keyboard and at a screen width of 390px. Visitors could complete a reservation and compare beach spots, prices, capacities and facilities.
+- **Our decision:** Release with a follow-up: further accessibility testing using a screen reader and testing under slow or interrupted network conditions.
 
 ## Not tested yet
 
@@ -119,5 +119,5 @@ because of it. One or two rows are enough.
 
 | Not tested | What could go wrong because of it |
 | --- | --- |
-| Completing both user tasks using only a keyboard or a screen reader. | Users with accessibility needs may encounter difficulties navigating the website or completing a reservation. |
+| Completing both user tasks using a screen reader. | Users who rely on assistive technology may encounter difficulties navigating the website or completing a reservation. |
 | Booking under slow or interrupted network conditions. | Users may be unsure whether their reservation has been successfully saved. |
