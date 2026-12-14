@@ -18,9 +18,14 @@ export function BookingSubmitButton() {
         type="submit"
         size="lg"
         disabled={pending}
-        className="disabled:cursor-wait disabled:opacity-100 disabled:hover:border-ink disabled:hover:bg-ink"
+        className="min-h-14 rounded-none border border-ink bg-ink px-8 py-4 text-xs font-semibold uppercase tracking-[0.15em] text-white transition-colors hover:bg-transparent hover:text-ink disabled:cursor-wait disabled:opacity-100 disabled:hover:border-ink disabled:hover:bg-ink disabled:hover:text-white"
       >
-        {pending ? 'Saving your booking…' : 'Book this slot'}
+        {pending ? 'Saving your booking…' : 'Reserve your spot'}
+        {!pending && (
+          <span aria-hidden="true" className="ml-4">
+            →
+          </span>
+        )}
       </Button>
       {/* A polite status region: a screen reader reads out the change when it has finished speaking. */}
       <p role="status" className="sr-only">

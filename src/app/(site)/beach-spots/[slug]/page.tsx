@@ -23,8 +23,11 @@ export const dynamic = 'force-dynamic'
 
 // The clinic's picture, from the media library (the seed uploads it). To use another one, upload it
 // in /admin and put its file name here.
-const CLINIC_IMAGE = 'clinic-tools'
-
+const BEACH_SPOT_IMAGES: Record<string, string> = {
+  sunbed: 'hesham-almohisni',
+  'bali-bed': 'nathana-reboucas',
+  'private-cabana': 'evgenii-dzhivelikian',
+}
 type Props = { params: Promise<{ slug: string }> }
 
 // cache(): the page and its browser-tab title ask for the same record once per visit.
@@ -93,7 +96,11 @@ export default async function ClinicPage({ params }: Props) {
   const picture = (
     await payload.find({
       collection: 'media',
-      where: { filename: { contains: CLINIC_IMAGE } },
+      where: {
+        filename: {
+          contains: BEACH_SPOT_IMAGES[clinic.slug] ?? 'petr-vysohlid',
+        },
+      },
       limit: 1,
     })
   ).docs[0]
@@ -120,9 +127,9 @@ export default async function ClinicPage({ params }: Props) {
         {/* First in the page (a phone shows it first), on the right on wide screens. */}
         <section
           aria-labelledby="facts"
-          className="framed grid gap-4 p-6 offset-coral lg:col-start-2 lg:row-start-1"
+          className="grid gap-6 border border-ink/20 p-8 lg:col-start-2 lg:row-start-1"
         >
-          <h2 id="facts" className="text-xl">
+          <h2 id="facts" className="font-serif text-3xl font-normal">
             At a glance
           </h2>
           <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-2">
@@ -145,14 +152,14 @@ export default async function ClinicPage({ params }: Props) {
 
         <div className="grid content-start gap-block lg:col-start-1 lg:row-start-1">
           <section aria-labelledby="about" className="grid gap-3">
-            <h2 id="about" className="text-2xl">
+            <h2 id="about" className="font-serif text-3xl font-normal sm:text-4xl">
               About the beach spot
             </h2>
             <p className="max-w-(--container-reading)">{clinic.summary}</p>
           </section>
           {(clinic.facilities ?? []).length > 0 && (
             <section aria-labelledby="facilities" className="grid gap-3">
-              <h2 id="facilities" className="text-2xl">
+              <h2 id="facilities" className="font-serif text-3xl font-normal sm:text-4xl">
                 Facilities
               </h2>
               <ul className="grid gap-1">
@@ -166,8 +173,8 @@ export default async function ClinicPage({ params }: Props) {
               </ul>
             </section>
           )}
-          <section aria-labelledby="book" className="framed grid gap-5 p-5 offset-coral sm:p-8">
-            <h2 id="book" className="text-2xl">
+          <section aria-labelledby="book" className="grid gap-7 border border-ink/20 p-6 sm:p-10">
+            <h2 id="book" className="font-serif text-3xl font-normal sm:text-4xl">
               Book a time slot
             </h2>
             {slots.length === 0 ? (

@@ -140,7 +140,7 @@ export function BookingForm(props: BookingFormProps) {
             autoComplete="name"
             required
             defaultValue={values.name}
-            className="scroll-mt-16"
+            className="scroll-mt-16 h-12 rounded-none border-ink/25 bg-transparent px-4"
             {...problem('name')}
           />
           {errors.name && <FieldError id="name-error">{errors.name}</FieldError>}
@@ -157,7 +157,7 @@ export function BookingForm(props: BookingFormProps) {
             autoComplete="email"
             required
             defaultValue={values.email}
-            className="scroll-mt-16"
+            className="scroll-mt-16 h-12 rounded-none border-ink/25 bg-transparent px-4"
             {...problem('email')}
           />
           {errors.email && <FieldError id="email-error">{errors.email}</FieldError>}
@@ -174,7 +174,7 @@ export function BookingForm(props: BookingFormProps) {
             min={1}
             max={40}
             defaultValue={values.groupSize}
-            className="scroll-mt-16"
+            className="scroll-mt-16 h-12 rounded-none border-ink/25 bg-transparent px-4"
             {...problem('groupSize')}
           />
           {errors.groupSize && <FieldError id="groupSize-error">{errors.groupSize}</FieldError>}
@@ -190,7 +190,7 @@ export function BookingForm(props: BookingFormProps) {
             id="note"
             name="note"
             defaultValue={values.note}
-            className="scroll-mt-28"
+            className="scroll-mt-28 min-h-32 rounded-none border-ink/25 bg-transparent p-4"
             {...problem('note')}
             aria-describedby={errors.note ? 'note-hint note-error' : 'note-hint'}
           />
@@ -214,9 +214,12 @@ export function BookingForm(props: BookingFormProps) {
           />
         </div>
 
-        <Notice>
-          <p>{MADE_UP_DATA_NOTICE}</p>
-        </Notice>
+        <div className="border-t border-ink/20 pt-5">
+          <p className="mb-2 text-xs font-semibold uppercase tracking-[0.2em] text-ink">
+            Please note
+          </p>
+          <p className="text-sm leading-relaxed text-ink/70">{MADE_UP_DATA_NOTICE}</p>
+        </div>
 
         <BookingSubmitButton />
       </SentValues>
