@@ -1,11 +1,3 @@
-// What this is: the bottom of every page: what DUNE Beach Club is, the small print links (with Contact,
-// where the place and the e-mail address are), and one honest line saying the site is a made-up example.
-//
-// It reads nothing from the database on purpose: it is on every page, the "not found" page too, and
-// that page must still work when the database does not answer. That is why the place and the e-mail
-// are on the Contact page (from the Site facts global in /admin), not here.
-//
-// What to change for your own site: the short description, the links and the last line, below.
 import Link from 'next/link'
 import { SITE_NAME } from '@/content/campus-cycle'
 
@@ -20,28 +12,54 @@ const LINKS = [
 
 export function Footer() {
   return (
-    <footer className="mt-section bg-blue-tint">
-      <div className="mx-auto grid max-w-page gap-block px-gutter py-12 sm:grid-cols-[2fr_1fr]">
-        <div className="grid content-start gap-2">
-          <p className="font-heading text-xl font-black">{SITE_NAME}</p>
-          <p className="max-w-[32ch] text-ink-soft">
-            Sunbeds, Bali beds and private cabanas on the Belgian coast.
+    <footer className="mt-section bg-ink text-sand">
+      <div className="mx-auto max-w-[1440px] px-6 pb-8 pt-16 sm:px-10 lg:px-14 lg:pt-24">
+        <div className="grid gap-14 pb-16 md:grid-cols-[1.5fr_1fr] lg:gap-24">
+          <div>
+            <Link href="/" className="inline-block text-sand no-underline">
+              <p className="font-serif text-6xl font-normal leading-none tracking-[0.08em] lg:text-8xl">
+                DUNE
+              </p>
+              <p className="mt-3 whitespace-nowrap text-xs font-medium uppercase tracking-[0.4em]">
+                Beach Club
+              </p>
+            </Link>
+
+            <p className="mt-8 max-w-sm text-base leading-relaxed text-sand/75">
+              Sunbeds, Bali beds and private cabanas on the Belgian coast.
+            </p>
+
+            <p className="mt-6 text-xs uppercase tracking-[0.2em] text-sand/60">
+              Knokke-Heist · Belgium
+            </p>
+          </div>
+
+          <nav aria-label="Footer">
+            <h2 className="mb-8 text-xs font-semibold uppercase tracking-[0.3em] text-sand/60">
+              Explore Dune
+            </h2>
+
+            <ul className="grid grid-cols-2 gap-x-8 gap-y-5">
+              {LINKS.map(({ href, label }) => (
+                <li key={href}>
+                  <Link
+                    href={href}
+                    className="text-base text-sand no-underline transition-opacity duration-300 hover:opacity-60"
+                  >
+                    {label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </div>
+
+        <div className="border-t border-sand/20 pt-6">
+          <p className="text-xs leading-relaxed text-sand/60">
+            {SITE_NAME} is a fictional example site for the course Creating Value with Websites.
+            Team code: T03-5F5J.
           </p>
         </div>
-        <nav aria-label="Footer" className="grid content-start gap-2">
-          <h2 className="text-sm font-bold tracking-[0.08em] uppercase">More</h2>
-          <ul className="grid gap-1">
-            {LINKS.map(({ href, label }) => (
-              <li key={href}>
-                <Link href={href}>{label}</Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
-        <p className="border-t border-line pt-6 text-sm text-ink-soft sm:col-span-2">
-          {SITE_NAME} is a fictional example site for the course Creating Value with Websites. Team
-          code: T03-5F5J.
-        </p>
       </div>
     </footer>
   )
