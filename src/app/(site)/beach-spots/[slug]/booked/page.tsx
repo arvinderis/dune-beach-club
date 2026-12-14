@@ -113,9 +113,9 @@ export default async function BookedPage({ params, searchParams }: Props) {
           shared and opened by someone else, counts once more. So read booking_saved as "confirmations
           seen": close to, but not exactly, the number of bookings (that number is in /admin). */}
       <TrackStep event="booking_saved" once={String(id)} />
-      <PageTitle title="Booking saved" />
+      <PageTitle title="Booking confirmed" />
       <div className="grid max-w-3xl gap-block">
-        <Notice tone="success" label="Saved" role="status">
+        <div role="status" className="grid gap-3 border-l-2 border-ink bg-ink/5 px-6 py-6">
           {/* "Your booking is saved." and the made-up-data notice: src/content/campus-cycle.ts. */}
           <p className="font-semibold">{BOOKING_CONFIRMATION}</p>
           {inAccount && (
@@ -123,9 +123,9 @@ export default async function BookedPage({ params, searchParams }: Props) {
               This booking is in your account. <Link href="/account">My bookings</Link>
             </p>
           )}
-        </Notice>
-        <section aria-labelledby="booking" className="framed grid gap-4 p-6 offset-mint">
-          <h2 id="booking" className="text-xl">
+        </div>
+        <section aria-labelledby="booking" className="grid gap-6 border border-ink/20 p-8 sm:p-10">
+          <h2 id="booking" className="font-serif text-[2rem] font-normal">
             Your booking
           </h2>
           <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-2">
@@ -141,13 +141,19 @@ export default async function BookedPage({ params, searchParams }: Props) {
             )}
           </dl>
         </section>
-        <div className="flex flex-wrap gap-3">
-          <ButtonLink href={`/beach-spots/${clinic.slug}`} variant="secondary">
-            Back to the beach spot
-          </ButtonLink>
-          <ButtonLink href="/" variant="quiet">
-            Home
-          </ButtonLink>
+        <div className="flex flex-wrap items-center gap-8">
+          <Link
+            href="/beach-spots"
+            className="inline-flex min-h-[56px] items-center justify-center gap-6 bg-ink px-8 py-4 text-xs font-semibold uppercase tracking-[0.15em] text-white no-underline transition-opacity hover:opacity-80"
+          >
+            Back to beach spots <span aria-hidden="true">→</span>
+          </Link>
+          <Link
+            href="/"
+            className="text-sm font-medium text-ink underline underline-offset-8 transition-opacity hover:opacity-60"
+          >
+            Back to home
+          </Link>
         </div>
       </div>
     </div>

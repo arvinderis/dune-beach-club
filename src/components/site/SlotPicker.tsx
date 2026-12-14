@@ -30,7 +30,12 @@ export function SlotPicker({ slots, selected, error }: SlotPickerProps) {
     // id="timeSlot": the error box's link to this group. It scrolls to the group with "Choose a time" at
     // the top (scroll-mt-6 keeps a little space above it). tabIndex -1 lets the link move the keyboard
     // focus onto the group (Tab never stops on it); the next Tab then reaches the first open slot.
-    <fieldset id="timeSlot" tabIndex={-1} aria-describedby={error ? 'timeSlot-error' : undefined} className="grid min-w-0 scroll-mt-6 gap-3">
+    <fieldset
+      id="timeSlot"
+      tabIndex={-1}
+      aria-describedby={error ? 'timeSlot-error' : undefined}
+      className="grid min-w-0 scroll-mt-6 gap-3"
+    >
       <legend className="mb-3 text-base font-semibold">
         Choose a time <span className="font-normal text-ink-soft">(required)</span>
       </legend>
@@ -42,9 +47,9 @@ export function SlotPicker({ slots, selected, error }: SlotPickerProps) {
             <li key={slot.id} className="grid">
               <label
                 className={cn(
-                  'flex min-h-11 cursor-pointer items-start gap-3 rounded-control border-[1.5px] border-ink bg-canvas px-4 py-3',
+                  'flex min-h-11 cursor-pointer items-start gap-3 rounded-none border border-ink/60 bg-transparent px-5 py-4 transition-colors',
                   // The chosen slot: a thicker frame and a mint wash, besides the filled radio button.
-                  'has-checked:border-2 has-checked:bg-mint-wash',
+                  'has-checked:border-ink has-checked:bg-ink/5',
                   // The keyboard is on this slot: the whole card gets the focus ring.
                   'has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-focus has-focus-visible:outline-solid',
                   error && 'border-2 bg-error-wash',
@@ -63,7 +68,9 @@ export function SlotPicker({ slots, selected, error }: SlotPickerProps) {
                 />
                 <span className="grid">
                   <span className="font-semibold">{slot.label}</span>
-                  <span className={full ? 'font-semibold' : 'text-ink-soft'}>{placesLabel(slot.placesLeft)}</span>
+                  <span className={full ? 'font-semibold' : 'text-ink-soft'}>
+                    {placesLabel(slot.placesLeft)}
+                  </span>
                 </span>
               </label>
             </li>
