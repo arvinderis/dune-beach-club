@@ -189,6 +189,7 @@ export function BookingForm(props: BookingFormProps) {
           <Textarea
             id="note"
             name="note"
+            maxLength={500}
             defaultValue={values.note}
             className="scroll-mt-28 min-h-32 rounded-none border-ink/25 bg-transparent p-4"
             {...problem('note')}
