@@ -100,7 +100,7 @@ export default async function PricesPage() {
                 <span className="font-serif text-[3.5rem] font-normal leading-none text-ink">
                   €{rate.price}
                 </span>
-                <span className="text-sm text-ink/65">/ day</span>
+                <span className="text-sm text-ink-soft">/ day</span>
               </div>
 
               <p className="mt-6 min-h-[3.5rem] text-sm leading-relaxed text-ink/80">
@@ -148,7 +148,7 @@ export default async function PricesPage() {
           availability.
         </p>
 
-        <p className="mx-auto mt-8 max-w-xl text-xs leading-relaxed text-ink/60">
+        <p className="mx-auto mt-8 max-w-xl text-xs leading-relaxed text-ink-soft">
           DUNE Beach Club is a fictional university project. Prices are illustrative and no payments
           are collected.
         </p>
