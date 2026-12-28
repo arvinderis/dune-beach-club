@@ -36,6 +36,9 @@ export function formatWhen({ day, startTime, endTime, latestEnd }: When): string
  */
 export function formatSlotTime(startsAt: string | Date): string {
   const date = new Date(startsAt)
+
+  // Show a clear message when the stored date is invalid.
+  if (Number.isNaN(date.getTime())) return 'Date unavailable'
   const day = new Intl.DateTimeFormat('en-GB', {
     timeZone: SITE_TIME_ZONE,
     weekday: 'long',
