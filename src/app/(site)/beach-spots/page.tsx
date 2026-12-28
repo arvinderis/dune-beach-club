@@ -140,6 +140,12 @@ export default async function BeachSpotsPage({ searchParams }: Props = {}) {
               Once reservations open, you can book a sunbed, Bali bed or private cabana for your day
               at the beach.
             </p>
+                        <p>
+              In the meantime, you can{' '}
+              <Link href="/prices" className="underline">
+                explore our rates
+              </Link>.
+            </p>
           </Notice>
         ) : beachSpots.length === 0 ? (
           <Notice tone="warning" label="No matching beach spots" className="max-w-3xl">
